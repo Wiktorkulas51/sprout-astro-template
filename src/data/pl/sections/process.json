@@ -1,0 +1,18 @@
+{
+  "title": "Poznajmy się w Sprout",
+  "description": "Zadzwoń, odwiedź nas i porozmawiajmy o potrzebach Twojego dziecka.",
+  "steps": [
+    {
+      "title": "Porozmawiajmy",
+      "description": "Opowiedz nam o swoim dziecku i zapytaj o miejsce."
+    },
+    {
+      "title": "Odwiedź placówkę",
+      "description": "Pokażemy Ci sale, ogród i odpowiemy na pytania."
+    },
+    {
+      "title": "Zapisz dziecko",
+      "description": "Ustalimy grupę, terminy i potrzebne dokumenty."
+    }
+  ]
+}

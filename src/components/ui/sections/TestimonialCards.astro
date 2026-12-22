@@ -1,0 +1,34 @@
+---
+// Why: opinie jako karty z oceną; średnia z Google obok nagłówka odpowiada na pytanie „czy inni są zadowoleni”.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import RatingStars from '@components/ui/atoms/RatingStars.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { testimonials } = getContent(getLocale(Astro));
+---
+
+<Section>
+  <Container>
+    <div class="testimonial-cards__head flex flex-wrap items-end justify-between gap-x-12 gap-y-6 mb-[clamp(2rem,1.5rem_+_2vw,3rem)]">
+      <Heading level={2} variant="section-title">{testimonials.title}</Heading>
+      <p class="testimonial-cards__rating m-0 flex items-center gap-[0.9rem] text-[0.9375rem] text-on-surface-variant">
+        <strong class="font-heading text-[2.5rem] leading-none tracking-[-0.03em] text-[var(--ui-text-on-light)]">{testimonials.rating.score}</strong>
+        <span class="grid gap-1"><RatingStars /> {testimonials.rating.label}</span>
+      </p>
+    </div>
+    <ul class="testimonial-cards__list m-0 grid list-none gap-4 p-0 [--ui-rating-color:var(--color-brand-primary)] min-[56rem]:grid-cols-[repeat(3,minmax(0,1fr))]">
+      {testimonials.items.map((item) => (
+        <li class="testimonial-cards__card flex flex-col gap-5 rounded-[var(--ui-radius-xl)] bg-surface p-[clamp(1.5rem,1.2rem_+_1vw,2rem)] shadow-[var(--ui-elevation-soft)]">
+          <RatingStars />
+          <blockquote class="m-0 flex-1">
+            <Text variant="body" class="testimonial-cards__quote text-[1.0625rem] leading-[1.55] text-[var(--ui-text-on-light)]">{item.quote}</Text>
+          </blockquote>
+          <p class="testimonial-cards__author m-0 grid gap-[0.15rem] border-t border-[color:var(--color-outline-variant)] pt-5 text-[0.9375rem]"><strong>{item.author}</strong><span class="text-on-surface-variant">{item.role}</span></p>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</Section>

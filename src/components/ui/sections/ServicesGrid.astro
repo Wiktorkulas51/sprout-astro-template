@@ -1,0 +1,65 @@
+---
+// Why: usługi jako karty ze zdjęciem, bez numerów, bo to nie są kroki. Cała karta jest linkiem do usługi.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { services } = getContent(getLocale(Astro));
+
+interface Props {
+  /** Na stronie usług link „wszystkie usługi” prowadziłby do tej samej strony. */
+  showLink?: boolean;
+  /** Na stronie usług nagłówek powtarzałby tytuł z hero. */
+  showHead?: boolean;
+  id?: string;
+}
+
+const { showLink = true, showHead = true, id } = Astro.props;
+---
+
+<Section id={id}>
+  <Container>
+    {showHead && <div class="services-grid__head flex flex-wrap items-end justify-between gap-x-12 gap-y-6 mb-[clamp(2rem,1.5rem_+_2vw,3.5rem)]">
+      <div class="services-grid__intro grid max-w-[40rem] gap-4">
+        <Heading level={2} variant="section-title">{services.title}</Heading>
+        <Text variant="lead">{services.description}</Text>
+      </div>
+      {showLink && <Button href={services.link.href} variant="outline">{services.link.label}</Button>}
+    </div>}
+    <ul class="services-grid__list m-0 grid list-none gap-4 p-0 min-[40rem]:grid-cols-[repeat(2,minmax(0,1fr))] min-[72rem]:grid-cols-[repeat(4,minmax(0,1fr))]">
+      {services.items.map((item) => (
+        <li>
+          <a class="services-grid__card flex h-full flex-col gap-5 rounded-[var(--ui-radius-xl)] bg-surface p-3 pb-6 no-underline shadow-[var(--ui-elevation-soft)]" href={item.href}>
+            <ImageSlot class="services-grid__media aspect-[4/3] rounded-[var(--ui-radius-lg)]" {...item.image}>
+              <span class="services-grid__arrow absolute top-3 right-3 grid size-11 place-items-center rounded-[var(--ui-radius-full)] bg-[var(--color-brand-accent)] text-[var(--color-brand-dark)]" aria-hidden="true">
+                <svg class="size-[1.1rem] stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </span>
+            </ImageSlot>
+            <span class="services-grid__body grid gap-[0.6rem] px-3">
+              <Heading level={3} variant="feature-title">{item.title}</Heading>
+              <Text variant="body" class="ui-text-on-light-subtle">{item.description}</Text>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</Section>
+
+<style is:global>
+  .services-grid__card {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .services-grid__card:hover { transform: translateY(-4px); }
+  .services-grid__arrow {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .services-grid__card:hover .services-grid__arrow { transform: rotate(45deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .services-grid__card, .services-grid__arrow { transition: none; }
+  }
+</style>

@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Contact Sprout in Opole to ask about a group and a visit",
+    "description": "Call or email Sprout to ask about a group, check the places left and arrange a visit. Tell us your child’s age and when you would like care to start."
+  },
+  "label": "Contact",
+  "heroImage": {
+    "src": "/images/demo/building.webp",
+    "alt": "Sprout preschool garden in Opole, where families are welcome to visit"
+  },
+  "contactCard": {
+    "title": "Talk to us directly",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Opening hours",
+    "address": "Address"
+  },
+  "tagline": "Contact",
+  "title": "Let’s talk about your child",
+  "lead": "Call or write to ask about a group and arrange a visit.",
+  "sections": [
+    {
+      "heading": "What to share",
+      "body": "Tell us your child’s age and when you would like care to start."
+    },
+    {
+      "heading": "Your visit",
+      "body": "We will show you our rooms and garden and answer your questions."
+    }
+  ]
+}

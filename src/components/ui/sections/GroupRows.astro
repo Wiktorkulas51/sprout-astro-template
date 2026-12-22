@@ -1,0 +1,71 @@
+---
+// Why: groups read as four wide rows, not a card grid. The group name is the row's heading and the
+// age sits next to it, because parents scan for their child's age first.
+import Text from '@components/ui/atoms/Text.astro';
+import Heading from '@components/ui/atoms/Heading.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import CrayonHeading from '@components/ui/molecules/CrayonHeading.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { groups } = getContent(getLocale(Astro));
+---
+
+<Section class="group-rows">
+  <Container>
+    <div class="mx-auto mb-12 grid max-w-[40rem] justify-items-center gap-4 text-center">
+      <CrayonHeading title={groups.title} accent={groups.titleAccent} />
+      <Text variant="lead" class="text-on-surface-variant">{groups.description}</Text>
+    </div>
+
+    <ul class="m-0 grid list-none border-t border-outline-variant p-0">
+      {groups.items.map((group) => (
+        <li class="border-b border-outline-variant">
+          <a href={group.href} class="group-rows__row grid gap-5 py-7 text-inherit no-underline md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(14rem,0.9fr)] md:items-center md:gap-8 lg:py-9">
+            <ImageSlot class="group-rows__media aspect-[16/10] rounded-[var(--ui-radius-lg)] md:order-3" {...group.image} />
+            <div class="grid gap-1.5">
+              <Heading level={3} variant="section-subtitle" class="group-rows__name text-[clamp(1.75rem,1.2rem_+_2vw,3rem)] leading-none">{group.name}</Heading>
+              <span class="font-heading text-base font-semibold text-primary">{group.age}</span>
+            </div>
+            <div class="grid gap-4">
+              <Text variant="body" class="text-on-surface-variant">{group.description}</Text>
+              <dl class="m-0 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
+                <div><dt class="inline text-on-surface-variant">{groups.labels.teachers}: </dt><dd class="inline font-semibold">{group.teachers}</dd></div>
+                <div><dt class="inline text-on-surface-variant">{groups.labels.free}: </dt><dd class="inline font-semibold">{group.free} / {group.seats}</dd></div>
+              </dl>
+              <span class="group-rows__more inline-flex items-center gap-3 text-[0.9375rem] font-semibold">
+                <span class="group-rows__arrow grid size-10 place-items-center rounded-full border border-outline-variant" aria-hidden="true">
+                  <svg class="size-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+                {groups.labels.more}
+              </span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-10 flex justify-center">
+      <Button href={groups.link.href} variant="outline">{groups.link.label}</Button>
+    </div>
+  </Container>
+</Section>
+
+<style is:global>
+  .group-rows__media img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .group-rows__arrow { transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+  .group-rows__row:hover .group-rows__media img { transform: scale(1.04); }
+  .group-rows__row:hover .group-rows__arrow,
+  .group-rows__row:focus-visible .group-rows__arrow {
+    background: var(--color-brand-primary);
+    border-color: var(--color-brand-primary);
+    color: var(--color-on-primary);
+    transform: translateX(0.25rem);
+  }
+  .group-rows__row:focus-visible { outline: 2px solid var(--color-brand-primary); outline-offset: 4px; border-radius: var(--ui-radius-md); }
+  @media (prefers-reduced-motion: reduce) {
+    .group-rows__media img, .group-rows__arrow { transition: none; }
+  }
+</style>

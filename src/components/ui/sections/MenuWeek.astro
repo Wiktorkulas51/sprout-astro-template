@@ -1,0 +1,101 @@
+---
+// Why: food is one of the three things parents worry about, so the menu is a real weekly table with
+// allergens, not a promise. Today's row is marked on the client because the page is static.
+import Text from '@components/ui/atoms/Text.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import CrayonHeading from '@components/ui/molecules/CrayonHeading.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { menu } = getContent(getLocale(Astro));
+const meals = ['breakfast', 'lunch', 'snack'] as const;
+---
+
+<Section class="menu-week">
+  <Container>
+    <div class="mx-auto mb-10 grid max-w-[42rem] justify-items-center gap-4 text-center">
+      <CrayonHeading title={menu.title} accent={menu.titleAccent} />
+      <Text variant="lead" class="text-on-surface-variant">{menu.description}</Text>
+    </div>
+
+    <div class="rounded-[var(--ui-radius-xl)] bg-surface p-[clamp(0.75rem,0.25rem+1.5vw,2rem)] shadow-[var(--ui-elevation-soft)]" data-menu-week>
+      <table class="menu-week__table w-full border-collapse text-left">
+        <caption class="px-3 pb-4 text-left font-heading text-lg font-semibold" data-menu-range>{menu.week}</caption>
+        <thead class="max-md:sr-only">
+          <tr class="text-sm text-on-surface-variant">
+            <th scope="col" class="px-4 pb-3 font-semibold">{menu.columns.day}</th>
+            {meals.map((meal) => <th scope="col" class="px-4 pb-3 font-semibold">{menu.columns[meal]}</th>)}
+            <th scope="col" class="px-4 pb-3 font-semibold">{menu.columns.allergens}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {menu.days.map((day, index) => (
+            <tr class="menu-week__row" data-weekday={index + 1}>
+              <th scope="row" class="menu-week__day px-4 py-4 align-top font-heading text-base font-semibold">
+                {day.day}
+                <span class="menu-week__today ml-2 hidden rounded-[var(--ui-radius-sm)] bg-primary px-2 py-0.5 font-sans text-xs font-bold text-on-primary">{menu.todayLabel}</span>
+              </th>
+              {meals.map((meal) => (
+                <td class="px-4 py-4 align-top text-[0.9375rem]" data-label={menu.columns[meal]}>{day[meal]}</td>
+              ))}
+              <td class="px-4 py-4 align-top text-[0.9375rem] md:whitespace-nowrap tabular-nums text-on-surface-variant" data-label={menu.columns.allergens}>{day.allergens}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="m-0 px-3 pt-4 text-sm text-on-surface-variant">{menu.legend}</p>
+    </div>
+  </Container>
+</Section>
+
+<script>
+  // The page is static, so the browser names the current school week. At the weekend it shows the next one.
+  const nameWeek = () => {
+    const locale = document.documentElement.lang === 'pl' ? 'pl-PL' : 'en-GB';
+    const monday = new Date();
+    const weekday = monday.getDay();
+    monday.setDate(monday.getDate() + (weekday === 0 ? 1 : weekday === 6 ? 2 : 1 - weekday));
+    const friday = new Date(monday);
+    friday.setDate(monday.getDate() + 4);
+    const sameMonth = monday.getMonth() === friday.getMonth();
+    const end = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(friday);
+    const start = sameMonth ? String(monday.getDate()) : new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(monday);
+    const joiner = locale === 'pl-PL' ? 'do' : 'to';
+    document.querySelectorAll<HTMLElement>('[data-menu-range]').forEach((caption) => {
+      caption.textContent = `${start} ${joiner} ${end}`;
+    });
+  };
+  const markToday = () => {
+    nameWeek();
+    const weekday = new Date().getDay();
+    document.querySelectorAll<HTMLElement>('[data-menu-week] [data-weekday]').forEach((row) => {
+      row.toggleAttribute('data-today', Number(row.dataset.weekday) === weekday);
+    });
+  };
+  document.addEventListener('astro:page-load', markToday);
+</script>
+
+<style is:global>
+  .menu-week__row { border-top: 1px solid var(--color-outline-variant); }
+  .menu-week__row > * { transition: background-color 0.2s ease; }
+  .menu-week__row:hover > * { background: var(--color-surface-container-low); }
+  .menu-week__row[data-today] > * { background: var(--color-primary-container); }
+  .menu-week__row[data-today] .menu-week__today { display: inline-block; }
+  .menu-week__row > :first-child { border-radius: var(--ui-radius-md) 0 0 var(--ui-radius-md); }
+  .menu-week__row > :last-child { border-radius: 0 var(--ui-radius-md) var(--ui-radius-md) 0; }
+
+  @media (max-width: 47.99rem) {
+    .menu-week__table, .menu-week__table caption, .menu-week__table tbody, .menu-week__row, .menu-week__row > * { display: block; }
+    .menu-week__row { padding: 0.75rem 0; border-radius: var(--ui-radius-md); }
+    .menu-week__row > * { padding: 0.25rem 0.75rem; background: none; border-radius: 0 !important; }
+    .menu-week__row[data-today] { background: var(--color-primary-container); }
+    .menu-week__row[data-today] > *, .menu-week__row:hover > * { background: none; }
+    .menu-week__row > td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-on-surface-variant);
+    }
+  }
+</style>

@@ -1,0 +1,41 @@
+{
+  "title": "Każdy dzień ma swój rytm",
+  "description": "Dzieci wiedzą, co będzie dalej, a Ty razem z nimi. Tak wygląda zwykły dzień w Sprout, od śniadania do popołudniowej zabawy.",
+  "link": {
+    "label": "Zobacz codzienność",
+    "href": "/work/"
+  },
+  "scrollLabels": { "previous": "Wcześniej w ciągu dnia", "next": "Później w ciągu dnia" },
+  "items": [
+    {
+      "time": "8:00",
+      "title": "Wspólne śniadanie",
+      "image": { "alt": "Dzieci jedzą śniadanie przy drewnianym stole", "placeholder": "Miejsce na zdjęcie, 4:3. Śniadanie przy stole.", "src": "/images/demo/breakfast.webp" }
+    },
+    {
+      "time": "9:00",
+      "title": "Zajęcia plastyczne",
+      "image": { "alt": "Dzieci tworzą papierowy kolaż z nauczycielką", "placeholder": "Miejsce na zdjęcie, 4:3. Zajęcia plastyczne z nauczycielką.", "src": "/images/demo/activities.webp" }
+    },
+    {
+      "time": "10:00",
+      "title": "Czas w ogrodzie",
+      "image": { "alt": "Dzieci poznają rośliny w ogrodzie przedszkola", "placeholder": "Miejsce na zdjęcie, 4:3. Dzieci w ogrodzie.", "src": "/images/demo/garden.webp" }
+    },
+    {
+      "time": "12:30",
+      "title": "Odpoczynek",
+      "image": { "alt": "Dzieci odpoczywają na osobnych matach", "placeholder": "Miejsce na zdjęcie, 4:3. Leżakowanie na matach.", "src": "/images/demo/rest.webp" }
+    },
+    {
+      "time": "14:00",
+      "title": "Muzyka i rytm",
+      "image": { "alt": "Dzieci grają na prostych instrumentach perkusyjnych", "placeholder": "Miejsce na zdjęcie, 4:3. Zajęcia muzyczne.", "src": "/images/demo/music.webp" }
+    },
+    {
+      "time": "15:00",
+      "title": "Angielski przez zabawę",
+      "image": { "alt": "Dzieci uczą się angielskiego z kartami obrazkowymi", "placeholder": "Miejsce na zdjęcie, 4:3. Angielski z kartami obrazkowymi.", "src": "/images/demo/english.webp" }
+    }
+  ]
+}

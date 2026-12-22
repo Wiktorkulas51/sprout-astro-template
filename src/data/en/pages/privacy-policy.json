@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Privacy policy for the Sprout preschool website in Opole",
+    "description": "Who controls personal data on the Sprout website, what the contact form does with your details, and your rights as a parent or guardian in Opole."
+  },
+  "label": "Privacy",
+  "tagline": "Legal",
+  "title": "Privacy policy",
+  "lead": "What personal data we handle when you contact us, and why.",
+  "sections": [
+    {
+      "heading": "Data controller",
+      "body": "The data controller is Sprout Niepubliczne Przedszkole i Żłobek, ul. Słoneczna 12, 45-123 Opole. For questions about personal data, write to kontakt@sprout-opole.pl or call +48 77 410 25 30."
+    },
+    {
+      "heading": "What data we process",
+      "body": "Your name, phone number or email address, and the message you share when you contact us. When you enrol, we also ask for the child’s details from the application form."
+    },
+    {
+      "heading": "Why we use it",
+      "body": "We answer questions, arrange visits and keep up correspondence. We do not sell data or send marketing without consent."
+    },
+    {
+      "heading": "How long we keep it",
+      "body": "For as long as the correspondence or our work together lasts. Billing documents are kept for the period required by law."
+    },
+    {
+      "heading": "Your rights",
+      "body": "You can ask for access to your data, for it to be corrected or deleted, or for its processing to be restricted. You can also lodge a complaint with the Polish data protection authority (UODO)."
+    },
+    {
+      "heading": "Cookies",
+      "body": "The site stores your choice from the consent banner on your device. The cookie policy explains the details."
+    }
+  ]
+}

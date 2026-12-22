@@ -1,0 +1,22 @@
+{
+  "title": "Jadłospis na ten tydzień",
+  "titleAccent": "tydzień",
+  "description": "Gotujemy na miejscu, z lokalnych produktów i bez dosładzania. Diety bezglutenowe i bezmleczne przygotowujemy po rozmowie z rodzicem.",
+  "week": "2 do 6 listopada",
+  "todayLabel": "Dziś",
+  "columns": {
+    "day": "Dzień",
+    "breakfast": "Śniadanie",
+    "lunch": "Obiad",
+    "snack": "Podwieczorek",
+    "allergens": "Alergeny"
+  },
+  "days": [
+    { "day": "Poniedziałek", "breakfast": "Owsianka z jabłkiem i cynamonem", "lunch": "Zupa pomidorowa z ryżem, pulpety z indyka, marchewka z groszkiem", "snack": "Jogurt naturalny z gruszką", "allergens": "1, 3, 7, 9" },
+    { "day": "Wtorek", "breakfast": "Pieczywo żytnie, twarożek ze szczypiorkiem", "lunch": "Krem z dyni, kasza jaglana z gulaszem warzywnym", "snack": "Racuchy z jabłkiem", "allergens": "1, 3, 7" },
+    { "day": "Środa", "breakfast": "Jajecznica na maśle, pomidor", "lunch": "Rosół z makaronem, ryba w panierce, surówka z kapusty", "snack": "Koktajl bananowy", "allergens": "1, 3, 4, 7, 9" },
+    { "day": "Czwartek", "breakfast": "Kasza manna na mleku z malinami", "lunch": "Zupa jarzynowa, makaron z sosem bolońskim", "snack": "Chlebek bananowy", "allergens": "1, 3, 7, 9" },
+    { "day": "Piątek", "breakfast": "Pieczywo, pasta z ciecierzycy, ogórek", "lunch": "Barszcz czerwony z ziemniakami, naleśniki z serem", "snack": "Owoce sezonowe", "allergens": "1, 3, 7, 11" }
+  ],
+  "legend": "Alergeny: 1 gluten, 3 jaja, 4 ryby, 7 mleko, 9 seler, 11 sezam."
+}

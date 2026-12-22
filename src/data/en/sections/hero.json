@@ -1,0 +1,22 @@
+{
+  "title": "A place to grow",
+  "description": "Gentle care, play and everyday discoveries for children from one to six years old in Opole.",
+  "primaryCta": {
+    "label": "Arrange a visit",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "Explore groups",
+    "href": "/services/"
+  },
+  "rating": {
+    "score": "4.9",
+    "label": "parent reviews"
+  },
+  "image": {
+    "alt": "Children playing on the grass in the Sprout preschool garden in Opole",
+    "placeholder": "Photo slot, 2:1. Children playing in the preschool garden.",
+    "src": "/images/demo/hero.webp"
+  },
+  "imageNote": "Enrolment 2027/28: places left in 3 groups"
+}

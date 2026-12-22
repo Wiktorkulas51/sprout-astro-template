@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Polityka prywatności",
+    "description": "Jakie dane przetwarzamy, gdy się z nami kontaktujesz, i po co."
+  },
+  "label": "Prywatność",
+  "tagline": "Prawne",
+  "title": "Polityka prywatności",
+  "lead": "Jakie dane przetwarzamy, gdy się z nami kontaktujesz, i po co.",
+  "sections": [
+    {
+      "heading": "Administrator danych",
+      "body": "Administratorem danych jest Sprout Niepubliczne Przedszkole i Żłobek, ul. Słoneczna 12, 45-123 Opole. W sprawach danych osobowych napisz na adres kontakt@sprout-opole.pl albo zadzwoń: +48 77 410 25 30."
+    },
+    {
+      "heading": "Jakie dane przetwarzamy",
+      "body": "Imię i nazwisko, telefon lub adres e-mail oraz treść wiadomości, które podajesz podczas kontaktu z nami. Przy zapisie prosimy też o dane dziecka z karty zgłoszenia."
+    },
+    {
+      "heading": "Po co ich używamy",
+      "body": "Odpowiadamy na pytania, umawiamy odwiedziny i prowadzimy korespondencję. Nie sprzedajemy danych i nie wysyłamy reklam bez zgody."
+    },
+    {
+      "heading": "Jak długo je przechowujemy",
+      "body": "Tak długo, jak trwa korespondencja lub współpraca. Dokumenty rozliczeniowe przechowujemy przez okres wymagany przepisami."
+    },
+    {
+      "heading": "Twoje prawa",
+      "body": "Możesz poprosić o dostęp do danych, ich poprawienie, usunięcie lub ograniczenie przetwarzania. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych."
+    },
+    {
+      "heading": "Pliki cookies",
+      "body": "Strona zapisuje na Twoim urządzeniu wybór z banera zgody. Szczegóły opisuje polityka cookies."
+    }
+  ]
+}

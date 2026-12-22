@@ -1,0 +1,18 @@
+{
+  "title": "Come and meet Sprout",
+  "description": "Call us, visit and tell us what your child needs.",
+  "steps": [
+    {
+      "title": "Let’s talk",
+      "description": "Tell us about your child and ask about availability."
+    },
+    {
+      "title": "Visit Sprout",
+      "description": "We will show you the rooms and garden and answer your questions."
+    },
+    {
+      "title": "Join a group",
+      "description": "We will agree on a group, dates and the documents needed."
+    }
+  ]
+}

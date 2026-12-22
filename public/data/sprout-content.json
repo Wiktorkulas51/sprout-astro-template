@@ -1,0 +1,336 @@
+{
+  "groups": [
+    {
+      "id": "nursery",
+      "name": {
+        "pl": "Żłobek",
+        "en": "Nursery"
+      },
+      "ageMonths": [
+        12,
+        29
+      ],
+      "places": 3,
+      "monthlyTuitionPln": 1250,
+      "mealDailyPln": 25,
+      "carer": "Julia Wójcik"
+    },
+    {
+      "id": "toddlers",
+      "name": {
+        "pl": "Maluchy",
+        "en": "Little ones"
+      },
+      "ageMonths": [
+        30,
+        47
+      ],
+      "places": 4,
+      "monthlyTuitionPln": 1250,
+      "mealDailyPln": 25,
+      "carer": "Anna Nowak"
+    },
+    {
+      "id": "middle-group",
+      "name": {
+        "pl": "Średniaki",
+        "en": "Middle group"
+      },
+      "ageMonths": [
+        48,
+        59
+      ],
+      "places": 2,
+      "monthlyTuitionPln": 1250,
+      "mealDailyPln": 25,
+      "carer": "Anna Nowak"
+    },
+    {
+      "id": "older-group",
+      "name": {
+        "pl": "Starszaki",
+        "en": "Older group"
+      },
+      "ageMonths": [
+        60,
+        83
+      ],
+      "places": 3,
+      "monthlyTuitionPln": 1250,
+      "mealDailyPln": 25,
+      "carer": "Anna Nowak"
+    }
+  ],
+  "day": [
+    {
+      "time": "08:00",
+      "image": "/images/demo/breakfast.webp",
+      "pl": "Śniadanie",
+      "en": "Breakfast"
+    },
+    {
+      "time": "09:00",
+      "image": "/images/demo/activities.webp",
+      "pl": "Zajęcia plastyczne",
+      "en": "Art activities"
+    },
+    {
+      "time": "10:30",
+      "image": "/images/demo/garden.webp",
+      "pl": "Zabawa w ogrodzie",
+      "en": "Garden play"
+    },
+    {
+      "time": "12:30",
+      "image": "/images/demo/rest.webp",
+      "pl": "Odpoczynek",
+      "en": "Rest"
+    },
+    {
+      "time": "14:00",
+      "image": "/images/demo/music.webp",
+      "pl": "Muzyka",
+      "en": "Music"
+    },
+    {
+      "time": "15:00",
+      "image": "/images/demo/english.webp",
+      "pl": "Angielski",
+      "en": "English"
+    }
+  ],
+  "menu": [
+    {
+      "day": "Monday",
+      "pl": "Zupa pomidorowa, ryż z warzywami",
+      "en": "Tomato soup, rice with vegetables",
+      "allergens": [
+        "milk"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "pl": "Krem z dyni, pulpeciki z kaszą",
+      "en": "Pumpkin soup, meatballs with groats",
+      "allergens": [
+        "egg"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "pl": "Zupa jarzynowa, makaron z sosem",
+      "en": "Vegetable soup, pasta with sauce",
+      "allergens": [
+        "gluten"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "pl": "Rosół, pieczony kurczak z ziemniakami",
+      "en": "Chicken broth, roast chicken and potatoes",
+      "allergens": [
+        "celery"
+      ]
+    },
+    {
+      "day": "Friday",
+      "pl": "Zupa brokułowa, naleśniki z twarogiem",
+      "en": "Broccoli soup, cottage cheese pancakes",
+      "allergens": [
+        "milk",
+        "egg",
+        "gluten"
+      ]
+    }
+  ],
+  "team": [
+    {
+      "name": "Anna Nowak",
+      "role": {
+        "pl": "Pedagog",
+        "en": "Educator"
+      },
+      "image": "/images/demo/teacher-pedagogue.webp",
+      "qualification": {
+        "pl": "Pedagogika przedszkolna",
+        "en": "Early childhood education"
+      }
+    },
+    {
+      "name": "Maria Kowalska",
+      "role": {
+        "pl": "Logopeda",
+        "en": "Speech therapist"
+      },
+      "image": "/images/demo/teacher-speech.webp",
+      "qualification": {
+        "pl": "Logopedia",
+        "en": "Speech therapy"
+      }
+    },
+    {
+      "name": "James Taylor",
+      "role": {
+        "pl": "Nauczyciel angielskiego",
+        "en": "English teacher"
+      },
+      "image": "/images/demo/teacher-english.webp",
+      "qualification": {
+        "pl": "Nauczanie języka angielskiego",
+        "en": "English language teaching"
+      }
+    },
+    {
+      "name": "Julia Wójcik",
+      "role": {
+        "pl": "Opiekunka żłobka",
+        "en": "Nursery carer"
+      },
+      "image": "/images/demo/teacher-nursery.webp",
+      "qualification": {
+        "pl": "Opieka nad małym dzieckiem",
+        "en": "Early childhood care"
+      }
+    }
+  ],
+  "images": [
+    {
+      "src": "/images/demo/hero.webp",
+      "alt": {
+        "pl": "Dzieci bawią się w ogrodzie przedszkola",
+        "en": "Children play in the preschool garden"
+      }
+    },
+    {
+      "src": "/images/demo/nursery.webp",
+      "alt": {
+        "pl": "Dzieci bawią się drewnianymi zabawkami w sali",
+        "en": "Children play with wooden toys in a classroom"
+      }
+    },
+    {
+      "src": "/images/demo/toddlers.webp",
+      "alt": {
+        "pl": "Dzieci układają drewniane klocki",
+        "en": "Children build with wooden blocks"
+      }
+    },
+    {
+      "src": "/images/demo/middle-group.webp",
+      "alt": {
+        "pl": "Dzieci malują przy stole",
+        "en": "Children paint at a table"
+      }
+    },
+    {
+      "src": "/images/demo/older-group.webp",
+      "alt": {
+        "pl": "Dzieci oglądają książki obrazkowe",
+        "en": "Children look at picture books"
+      }
+    },
+    {
+      "src": "/images/demo/breakfast.webp",
+      "alt": {
+        "pl": "Dzieci jedzą śniadanie przy stole",
+        "en": "Children eat breakfast at a table"
+      }
+    },
+    {
+      "src": "/images/demo/activities.webp",
+      "alt": {
+        "pl": "Dzieci wykonują prace plastyczne",
+        "en": "Children make art projects"
+      }
+    },
+    {
+      "src": "/images/demo/garden.webp",
+      "alt": {
+        "pl": "Dzieci poznają rośliny w ogrodzie",
+        "en": "Children explore plants in the garden"
+      }
+    },
+    {
+      "src": "/images/demo/rest.webp",
+      "alt": {
+        "pl": "Dzieci odpoczywają na matach",
+        "en": "Children rest on mats"
+      }
+    },
+    {
+      "src": "/images/demo/music.webp",
+      "alt": {
+        "pl": "Dzieci grają na instrumentach",
+        "en": "Children play musical instruments"
+      }
+    },
+    {
+      "src": "/images/demo/english.webp",
+      "alt": {
+        "pl": "Nauczycielka pokazuje dzieciom kartę obrazkową",
+        "en": "A teacher shows children a picture card"
+      }
+    },
+    {
+      "src": "/images/demo/teacher-pedagogue.webp",
+      "alt": {
+        "pl": "Kobieta w sali przedszkola",
+        "en": "A woman in a preschool classroom"
+      }
+    },
+    {
+      "src": "/images/demo/teacher-speech.webp",
+      "alt": {
+        "pl": "Kobieta w sali przedszkola",
+        "en": "A woman in a preschool classroom"
+      }
+    },
+    {
+      "src": "/images/demo/teacher-english.webp",
+      "alt": {
+        "pl": "Mężczyzna w sali przedszkola",
+        "en": "A man in a preschool classroom"
+      }
+    },
+    {
+      "src": "/images/demo/teacher-nursery.webp",
+      "alt": {
+        "pl": "Kobieta w sali przedszkola",
+        "en": "A woman in a preschool classroom"
+      }
+    },
+    {
+      "src": "/images/demo/building.webp",
+      "alt": {
+        "pl": "Budynek przedszkola z ogrodem",
+        "en": "Preschool building with a garden"
+      }
+    },
+    {
+      "src": "/images/demo/classroom.webp",
+      "alt": {
+        "pl": "Jasna sala z małymi stołami i zabawkami",
+        "en": "Bright classroom with small tables and toys"
+      }
+    },
+    {
+      "src": "/images/demo/interior.webp",
+      "alt": {
+        "pl": "Szatnia przedszkola z szafkami",
+        "en": "Preschool cloakroom with cubbies"
+      }
+    }
+  ],
+  "funding": {
+    "assumedMonthlyPln": 1000,
+    "tuitionAfterFundingPln": 250,
+    "pl": "Wysokość dofinansowania zależy od uprawnień rodziny.",
+    "en": "Funding depends on the family’s eligibility."
+  },
+  "openDay": {
+    "date": "2027-01-16",
+    "time": "10:00",
+    "pl": "Dzień otwarty",
+    "en": "Open day"
+  }
+}

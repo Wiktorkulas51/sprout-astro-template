@@ -1,0 +1,98 @@
+---
+// Why: the daily rhythm is what parents ask about most, so it gets a scrollable strip of real
+// moments, each photo labelled with its hour. The sky-blue plane belongs to the group finder.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { day } = getContent(getLocale(Astro));
+---
+
+<Section class="day-strip">
+  <Container width="frame">
+    <div class="overflow-hidden py-2">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div class="grid max-w-[38rem] gap-4">
+          <Heading level={2} variant="section-title" class="day-strip__title">{day.title}</Heading>
+          <Text variant="lead" class="day-strip__lead text-on-surface-variant">{day.description}</Text>
+        </div>
+        <div class="flex items-center gap-3">
+          {day.scrollLabels && (
+            <div class="day-strip__nav hidden gap-2 lg:flex">
+              <button type="button" class="ui-icon-button day-strip__arrow" data-day-scroll="-1" aria-label={day.scrollLabels.previous} aria-disabled="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+              </button>
+              <button type="button" class="ui-icon-button day-strip__arrow" data-day-scroll="1" aria-label={day.scrollLabels.next}>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+              </button>
+            </div>
+          )}
+          <Button href={day.link.href} variant="primary">{day.link.label}</Button>
+        </div>
+      </div>
+      <ol class="day-strip__track m-0 flex snap-x snap-mandatory list-none gap-4 overflow-x-auto overscroll-x-contain p-0 pb-2 [scrollbar-color:var(--color-outline)_transparent] [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-brand-primary)]" tabindex="0" aria-label={day.title}>
+        {day.items.map((item) => (
+          <li class="day-strip__item grid w-[clamp(15rem,12rem_+_14vw,22rem)] shrink-0 snap-start gap-3">
+            <ImageSlot class="aspect-[4/3] rounded-[var(--ui-radius-lg)]" {...item.image}>
+              <span class="absolute top-3 left-3 rounded-[var(--ui-radius-md)] bg-surface px-3 py-1.5 font-heading text-[0.9375rem] font-semibold text-on-surface">{item.time}</span>
+            </ImageSlot>
+            <p class="m-0 px-1 text-lg font-semibold">{item.title}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Container>
+</Section>
+
+<style is:global>
+  .day-strip__item img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .day-strip__item:hover img { transform: scale(1.04); }
+  .day-strip__arrow {
+    border: 1.5px solid var(--color-outline);
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+    transition: border-color 200ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease;
+  }
+  .day-strip__arrow:hover:not([aria-disabled='true']) { border-color: var(--color-on-surface); }
+  .day-strip__arrow:focus-visible { outline: 2px solid var(--color-brand-primary); outline-offset: 3px; }
+  .day-strip__arrow[aria-disabled='true'] { opacity: 0.35; cursor: default; }
+  @media (prefers-reduced-motion: reduce) {
+    .day-strip__item img { transition: none; }
+  }
+</style>
+
+<script>
+  // Mouse users cannot swipe the strip, so on desktop the arrows move it by one card and dim at the ends.
+  const syncArrows = (track: HTMLElement) => {
+    const root = track.closest('.day-strip');
+    const max = track.scrollWidth - track.clientWidth - 2;
+    root?.querySelectorAll<HTMLButtonElement>('[data-day-scroll]').forEach((button) => {
+      // aria-disabled instead of disabled keeps keyboard focus on the arrow when the strip reaches its end.
+      const atEnd = button.dataset.dayScroll === '-1' ? track.scrollLeft <= 2 : track.scrollLeft >= max;
+      button.setAttribute('aria-disabled', String(atEnd));
+    });
+  };
+
+  document.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-day-scroll]');
+    const track = button?.closest('.day-strip')?.querySelector<HTMLElement>('.day-strip__track');
+    if (!button || !track || button.getAttribute('aria-disabled') === 'true') return;
+    const card = track.querySelector<HTMLElement>('.day-strip__item');
+    const step = (card?.offsetWidth ?? 320) + 16;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollBy({ left: step * Number(button.dataset.dayScroll), behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  document.addEventListener('scroll', (event) => {
+    const track = event.target as HTMLElement;
+    if (track instanceof HTMLElement && track.classList.contains('day-strip__track')) syncArrows(track);
+  }, true);
+
+  const init = () => document.querySelectorAll<HTMLElement>('.day-strip__track').forEach(syncArrows);
+  document.addEventListener('astro:page-load', init);
+  window.addEventListener('resize', init);
+</script>

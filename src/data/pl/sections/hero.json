@@ -1,0 +1,22 @@
+{
+  "title": "Miejsce do wzrastania",
+  "description": "Bliskość, zabawa i codzienne odkrycia. Zapraszamy dzieci od pierwszego do szóstego roku życia.",
+  "primaryCta": {
+    "label": "Umów odwiedziny",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "Poznaj grupy",
+    "href": "/services/"
+  },
+  "rating": {
+    "score": "4,9",
+    "label": "opinie rodziców"
+  },
+  "image": {
+    "alt": "Dzieci bawią się w ogrodzie przedszkola",
+    "placeholder": "Miejsce na zdjęcie, 2:1. Dzieci bawią się w ogrodzie przedszkola.",
+    "src": "/images/demo/hero.webp"
+  },
+  "imageNote": "Rekrutacja 2027/28: wolne miejsca w 3 grupach"
+}

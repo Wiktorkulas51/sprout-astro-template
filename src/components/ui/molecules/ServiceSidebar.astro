@@ -1,0 +1,96 @@
+---
+// Why: klasyczny układ podstrony usługi z bocznym panelem. Lista usług pozwala przejść do
+// sąsiedniej usługi bez wracania do menu, a karta kontaktu trzyma telefon w zasięgu wzroku
+// przez całą lekturę, bo na tej podstronie klient zwykle już porównuje i decyduje.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { formatInternalLink } from '@utils/url';
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { services, company, cta } = getContent(locale);
+
+const currentPath = formatInternalLink(Astro.url.pathname);
+const telHref = `tel:${company.phone.replace(/[^\d+]/g, '')}`;
+---
+
+<aside class="service-sidebar grid content-start gap-4 min-[64rem]:sticky min-[64rem]:top-[calc(var(--site-header-height,5.75rem)_+_1rem)]">
+  <nav class="service-sidebar__panel p-2 rounded-[var(--ui-radius-xl)] bg-surface shadow-[var(--ui-elevation-soft)]" aria-label={t('serviceSidebar.navLabel')}>
+    <Heading level={2} variant="feature-title" class="service-sidebar__title px-4 pt-5 pb-3">{t('serviceSidebar.title')}</Heading>
+    <ul class="service-sidebar__list m-0 grid gap-0.5 p-0 list-none">
+      {services.items.map((item) => {
+        const href = formatInternalLink(item.href);
+        const active = href === currentPath;
+        return (
+          <li>
+            <a href={href} class:list={['service-sidebar__link flex items-center justify-between gap-4 px-4 py-[0.95rem] rounded-[var(--ui-radius-lg)] text-[var(--ui-text-on-light)] font-medium no-underline', active && 'is-active']} aria-current={active ? 'page' : undefined}>
+              <span>{item.title}</span>
+              <svg class="size-4 shrink-0 stroke-current stroke-[1.75] opacity-[0.45] [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  <div class="service-sidebar__contact grid gap-4 p-[clamp(1.5rem,1rem_+_1.5vw,2rem)] rounded-[var(--ui-radius-xl)] bg-[var(--color-brand-dark)] text-[color:color-mix(in_oklab,var(--color-on-primary)_80%,transparent)]">
+    <Heading level={2} variant="feature-title" class="service-sidebar__contact-title text-[var(--color-on-primary)]">{t('serviceSidebar.contactTitle')}</Heading>
+    <Text variant="body" class="service-sidebar__contact-text [color:inherit]">{t('serviceSidebar.contactText')}</Text>
+    <a href={telHref} class="service-sidebar__phone mt-1 mb-2 text-[var(--color-brand-accent)] text-[clamp(1.375rem,1.1rem_+_0.8vw,1.75rem)] font-bold tracking-[-0.01em] no-underline">{company.phone}</a>
+    <Button href={cta.cta.href} variant="accent" size="lg" full>{cta.cta.label}</Button>
+  </div>
+</aside>
+
+<style is:global>
+  .service-layout {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+  }
+  .service-layout__main {
+    display: grid;
+    gap: 1rem;
+  }
+  .service-layout__image {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--ui-radius-xl);
+  }
+  .service-sidebar__link {
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  .service-sidebar__link svg {
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+  }
+  .service-sidebar__link:hover {
+    background: var(--color-brand-light);
+  }
+  .service-sidebar__link:hover svg {
+    opacity: 1;
+    transform: translateX(0.2rem);
+  }
+  .service-sidebar__link.is-active {
+    background: var(--color-brand-primary);
+    color: var(--color-on-primary);
+    font-weight: 650;
+  }
+  .service-sidebar__link.is-active svg {
+    stroke: var(--color-brand-accent);
+    opacity: 1;
+  }
+  .service-sidebar__phone:hover { text-decoration: underline; text-underline-offset: 6px; }
+  /* Domyślny hover accent wypełnia przycisk kolorem tła karty, więc przycisk by znikał. */
+  .service-sidebar__contact .ui-button-accent::after {
+    background: var(--color-on-primary);
+    border-radius: inherit;
+  }
+  .service-sidebar__contact .ui-button-accent:hover { color: var(--color-brand-dark); }
+  @media (min-width: 64rem) {
+    .service-layout { grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .service-sidebar__link svg { transition: none; }
+  }
+</style>

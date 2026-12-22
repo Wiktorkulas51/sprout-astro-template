@@ -1,0 +1,50 @@
+---
+// Why: proces to prawdziwa sekwencja, więc numery mają sens. Kroki łączy linia, żeby było widać kolejność.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { processSteps } = getContent(getLocale(Astro));
+---
+
+<Section>
+  <Container>
+    <div class="process-steps__intro grid max-w-[38rem] mb-[clamp(2.5rem,2rem_+_2vw,4rem)] gap-4">
+      <Heading level={2} variant="section-title">{processSteps.title}</Heading>
+      <Text variant="lead">{processSteps.description}</Text>
+    </div>
+    <ol class="process-steps__list relative m-0 grid list-none gap-10 p-0 min-[48rem]:grid-cols-[repeat(3,minmax(0,1fr))] min-[48rem]:gap-8">
+      {processSteps.steps.map((step, index) => (
+        <li class="process-steps__item group relative grid content-start gap-3 pl-[4.25rem] min-[48rem]:pt-[4.5rem] min-[48rem]:pr-4 min-[48rem]:pl-0">
+          <span class="process-steps__marker absolute top-0 left-0 grid size-12 place-items-center rounded-[var(--ui-radius-full)] bg-[var(--color-brand-primary)] font-heading font-bold text-[var(--color-on-primary)] group-first:bg-[var(--color-brand-accent)] group-first:text-[var(--color-brand-dark)]" aria-hidden="true">{index + 1}</span>
+          <Heading level={3} variant="feature-title">{step.title}</Heading>
+          <Text variant="body" class="ui-text-on-light-subtle">{step.description}</Text>
+        </li>
+      ))}
+    </ol>
+  </Container>
+</Section>
+
+<style is:global>
+  /* Linia łącząca kroki: pionowa na telefonie, pozioma od tabletu. Pseudo-element zostaje w CSS. */
+  .process-steps__item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 1.5rem;
+    top: 3.25rem;
+    bottom: -2.25rem;
+    border-left: 2px dashed color-mix(in oklab, var(--color-brand-primary) 35%, transparent);
+  }
+  @media (min-width: 48rem) {
+    .process-steps__item:not(:last-child)::after {
+      left: 3.75rem;
+      right: -1.25rem;
+      top: 1.5rem;
+      bottom: auto;
+      border-left: 0;
+      border-top: 2px dashed color-mix(in oklab, var(--color-brand-primary) 35%, transparent);
+    }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+// Why: the contact strip is separated as a shared molecule (pattern
+// library) so that the NavbarContactBlock block remains readable and the bar
+// could be used in another layout without copying the markup.
+// Dlaczego: social link renderujemy tylko gdy jest URL, inaczej zostaje
+// dead link href="#" (bad for accessibility and SEO).
+import Icon from "@components/ui/atoms/Icon.astro";
+
+interface Props {
+  city?: string;
+  email?: string;
+  hours?: string;
+  facebookUrl?: string;
+}
+
+const { city, email, hours, facebookUrl } = Astro.props;
+---
+
+<div class="ui-nav-contact-bar hidden min-h-11 items-center gap-5 rounded-b-[1.5rem] bg-[var(--color-brand-dark)] px-[clamp(1.5rem,5vw,4rem)] text-[0.8rem] tracking-[0.04em] text-[var(--color-brand-light)] lg:flex">
+	<span class="ui-nav-contact-link inline-flex min-h-[auto] min-w-[auto] items-center gap-2 transition-[color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+		<Icon name="map-pin" size={16} />
+		{city}
+	</span>
+	<span class="ui-nav-contact-divider h-5 w-px bg-[color:color-mix(in_oklab,var(--color-brand-light)_25%,transparent)]" aria-hidden="true"></span>
+	<a href={`mailto:${email}`} class="ui-nav-contact-link inline-flex min-h-[auto] min-w-[auto] items-center gap-2 transition-[color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+		<Icon name="envelope-simple" size={16} />
+		{email}
+	</a>
+	<div class="ui-nav-contact-right ml-auto flex items-center gap-5">
+		<span class="ui-nav-contact-link inline-flex min-h-[auto] min-w-[auto] items-center gap-2 transition-[color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+			<Icon name="clock" size={16} />
+			{hours}
+		</span>
+		<span class="ui-nav-contact-divider h-5 w-px bg-[color:color-mix(in_oklab,var(--color-brand-light)_25%,transparent)]" aria-hidden="true"></span>
+		{facebookUrl && (
+			<a
+				href={facebookUrl}
+				class="ui-nav-social-link relative inline-flex min-h-0 min-w-0 items-center justify-center"
+				aria-label="Facebook"
+				target="_blank"
+				rel="noopener"
+			>
+				<Icon name="facebook-logo" size={17} />
+			</a>
+		)}
+	</div>
+</div>
+
+<style>
+	/* Why: the belt hangs on a dark background (brand-dark) with a rounded bottom,
+    it looks like a "pill" stuck to the top of the page.*/
+	/* Why: bar links are inline-flex with icon next to text, hover changes
+    color of the entire line including the icon ([class^="ph-"] selector).*/
+	/* Dlaczego: na hover link (i jego ikona) dostaje kolor akcentu.
+    inverse-primary nie istnieje w :root starter-kita, uzywamy brand-accent.*/
+	.ui-nav-contact-link:hover,
+	.ui-nav-contact-link:hover [class^="ph-"],
+	.ui-nav-contact-link:hover .ph {
+		color: var(--color-brand-accent);
+	}
+
+	/* Why: the social link has its own hover: a circular glow behind the icon
+    (pseudo-element ::before) and zoom in slightly.*/
+	.ui-nav-social-link {
+		transition:
+			color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+			transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.ui-nav-social-link::before {
+		content: "";
+		position: absolute;
+		inset: -6px;
+		border-radius: 50%;
+		background: var(--color-brand-accent);
+		opacity: 0;
+		transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
+		z-index: -1;
+	}
+
+	.ui-nav-social-link:hover {
+		color: var(--color-brand-primary);
+		transform: scale(1.1);
+	}
+
+	.ui-nav-social-link:hover::before {
+		opacity: 0.15;
+	}
+
+	/* Dlaczego: nav-transparent w starter-kicie zmienia wszystkie .ph na
+    on-dark text (white). The bar has its dark background, so we're restoring it
+    light color of icons so that they do not blend in with the background. Higher specificity
+    than the global nav-transparent rule.*/
+	.nav-transparent:not(.is-scrolled) .ui-nav-contact-bar .ph {
+		color: var(--color-brand-light);
+	}
+</style>

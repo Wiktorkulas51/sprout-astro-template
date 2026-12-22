@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Middle group at Sprout: art and projects for ages 4 to 5",
+    "description": "Art, experiments and first projects for children aged 4 to 5 at Sprout in Opole, plus speech therapy sessions held in small groups each week."
+  },
+  "label": "Middle group",
+  "heroImage": {
+    "src": "/images/demo/activities.webp",
+    "alt": "Children paint at a table",
+    "note": "Monday to Friday, 6:30 to 17:30"
+  },
+  "tagline": "Groups",
+  "title": "Middle group",
+  "lead": "Creative activities and independent discovery for children aged 4 to 5.",
+  "sections": [
+    {
+      "heading": "In the group",
+      "body": "Eighteen children with Joanna and Ania. Art, experiments, first projects and sessions with a speech therapist."
+    },
+    {
+      "heading": "A day at Sprout",
+      "body": "Breakfast at 8:00, activities and the garden. In the afternoon, music and English through play."
+    },
+    {
+      "heading": "Fees",
+      "body": "Tuition is 1,350 PLN per month and meals are 380 PLN per month. Funding depends on the family’s eligibility."
+    }
+  ],
+  "cta": {
+    "label": "Arrange a visit",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Co mówią rodzice",
+  "rating": {
+    "score": "4,9",
+    "label": "opinie rodziców"
+  },
+  "items": [
+    {
+      "quote": "Córka chętnie opowiada o zabawach i nowych przyjaźniach.",
+      "author": "Anna",
+      "role": "Mama dziecka z grupy Maluchy"
+    },
+    {
+      "quote": "Doceniamy spokojną adaptację i codzienny kontakt z opiekunkami.",
+      "author": "Marta",
+      "role": "Mama dziecka ze żłobka"
+    },
+    {
+      "quote": "Nasz syn wraca pełen pomysłów po zajęciach i zabawie w ogrodzie.",
+      "author": "Piotr",
+      "role": "Tata dziecka z grupy Starszaki"
+    }
+  ]
+}

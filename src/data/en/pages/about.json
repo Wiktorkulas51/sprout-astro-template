@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Our team and approach at Sprout preschool in Opole",
+    "description": "Meet the carers, educators, speech therapist and English teacher at Sprout in Opole. We support children’s curiosity, independence and sense of safety."
+  },
+  "label": "About",
+  "heroImage": {
+    "src": "/images/demo/garden.webp",
+    "alt": "Children playing in the garden of Sprout preschool in Opole",
+    "note": "12 years in business"
+  },
+  "tagline": "About",
+  "title": "People you can trust",
+  "lead": "At Sprout we support children’s curiosity, independence and sense of safety.",
+  "sections": [
+    {
+      "heading": "Our approach",
+      "body": "We stay close while children play, rest and explore, and we give each child the time they need."
+    },
+    {
+      "heading": "Our team",
+      "body": "Carers, educators, a speech therapist and an English teacher all work with the children."
+    },
+    {
+      "heading": "Our place",
+      "body": "Our bright rooms and garden in Opole are made for everyday play."
+    }
+  ],
+  "cta": {
+    "label": "Arrange a visit",
+    "href": "/contact/"
+  }
+}

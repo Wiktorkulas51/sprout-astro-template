@@ -1,0 +1,185 @@
+---
+// Why: the first question every parent has is "is there a place for my child and what will it cost".
+// The finder answers it from the birth date, using the same groups.json that feeds the group rows,
+// so you can edit ages, places and prices in one file.
+import Text from '@components/ui/atoms/Text.astro';
+import Heading from '@components/ui/atoms/Heading.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import CrayonHeading from '@components/ui/molecules/CrayonHeading.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const locale = getLocale(Astro);
+const { finder, groups } = getContent(locale);
+const money = new Intl.NumberFormat(locale === 'pl' ? 'pl-PL' : 'en-GB', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0 });
+const ranges = groups.items.map(({ id, name, minMonths, maxMonths }) => ({ id, name, min: minMonths, max: maxMonths }));
+const seatsText = (free: number, seats: number) => finder.seatsOf.replace('{free}', String(free)).replace('{seats}', String(seats));
+---
+
+<Section class="group-finder" id="group-finder">
+  <Container width="frame">
+    <div
+      class="grid gap-8 rounded-[var(--ui-radius-xl)] bg-tertiary p-[clamp(1.25rem,0.5rem+3vw,4rem)] text-on-tertiary lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14"
+      data-finder
+      data-ranges={JSON.stringify(ranges)}
+      data-reference={finder.referenceDate}
+      data-message={finder.message}
+    >
+      <div class="grid content-start gap-5">
+        <CrayonHeading title={finder.title} accent={finder.titleAccent} class="group-finder__title text-[var(--color-on-tertiary)]" />
+        <Text variant="lead" class="group-finder__muted max-w-[34rem] [color:color-mix(in_oklab,var(--color-on-tertiary)_78%,transparent)]">{finder.description}</Text>
+        <form class="mt-2 grid gap-4 sm:grid-cols-2" data-finder-form>
+          <label class="grid gap-2">
+            <span class="text-sm font-semibold">{finder.monthLabel}</span>
+            <select class="group-finder__select" name="month" required>
+              <option value="" selected disabled>{finder.monthPlaceholder}</option>
+              {finder.months.map((month, index) => <option value={index + 1}>{month}</option>)}
+            </select>
+          </label>
+          <label class="grid gap-2">
+            <span class="text-sm font-semibold">{finder.yearLabel}</span>
+            <select class="group-finder__select" name="year" required>
+              <option value="" selected disabled>{finder.yearPlaceholder}</option>
+              {finder.years.map((year) => <option value={year}>{year}</option>)}
+            </select>
+          </label>
+        </form>
+        <p class="group-finder__muted m-0 text-sm [color:color-mix(in_oklab,var(--color-on-tertiary)_78%,transparent)]">{finder.referenceNote}</p>
+      </div>
+
+      <div class="group-finder__panel relative min-h-[15rem] md:min-h-[24rem] rounded-[var(--ui-radius-lg)] bg-surface p-[clamp(1.25rem,0.75rem+1.5vw,2.25rem)] text-on-surface shadow-[var(--ui-elevation-soft)]" aria-live="polite">
+        <div class="grid h-full content-center justify-items-center gap-4 text-center" data-finder-state="empty">
+          <div class="flex gap-2" aria-hidden="true">
+            {Array.from({ length: 5 }, () => (
+              <svg class="group-finder__chair group-finder__chair--idle" viewBox="0 0 24 28"><path d="M6 2v24M6 15h12v11M6 20h12M6 2c3 0 4 1.5 4 4v9" /></svg>
+            ))}
+          </div>
+          <Heading level={3} variant="feature-title">{finder.emptyTitle}</Heading>
+          <Text variant="body" class="max-w-[30ch] text-on-surface-variant">{finder.emptyText}</Text>
+        </div>
+
+        <p class="m-0 grid h-full content-center text-lg font-semibold text-pretty" data-finder-state="too-young" hidden>{finder.tooYoung}</p>
+        <p class="m-0 grid h-full content-center text-lg font-semibold text-pretty" data-finder-state="too-old" hidden>{finder.tooOld}</p>
+
+        {groups.items.map((group) => {
+          const total = Math.max(group.tuition + group.meals - group.subsidy, 0);
+          const full = group.free === 0;
+          return (
+            <div class="grid gap-6" data-finder-state={group.id} hidden>
+              <div class="flex items-start justify-between gap-4">
+                <div class="grid gap-1">
+                  <span class="text-sm font-semibold text-on-surface-variant">{finder.groupLabel}</span>
+                  <Heading level={3} variant="section-subtitle" class="group-finder__name text-[clamp(1.75rem,1.3rem_+_1.6vw,2.5rem)] leading-[1.05]">{group.name}</Heading>
+                  <span class="text-base text-on-surface-variant">{group.age} · {finder.teachersLabel.toLowerCase()}: {group.teachers}</span>
+                </div>
+                <ImageSlot class="hidden aspect-square w-24 shrink-0 rounded-[var(--ui-radius-md)] sm:block" {...group.image} />
+              </div>
+
+              <div class="grid gap-3">
+                <p class="m-0 flex flex-wrap items-baseline justify-between gap-2">
+                  <span class="font-semibold">{finder.seatsLabel}</span>
+                  <span class="font-heading text-lg font-semibold">{seatsText(group.free, group.seats)}</span>
+                </p>
+                <div class="flex flex-wrap gap-1.5" aria-hidden="true">
+                  {Array.from({ length: group.seats }, (_, index) => (
+                    <svg class:list={['group-finder__chair', index < group.free ? 'group-finder__chair--free' : 'group-finder__chair--taken']} viewBox="0 0 24 28"><path d="M6 2v24M6 15h12v11M6 20h12M6 2c3 0 4 1.5 4 4v9" /></svg>
+                  ))}
+                </div>
+                {full && <p class="m-0 text-sm font-semibold text-on-surface-variant">{finder.seatsNone}</p>}
+              </div>
+
+              <dl class="m-0 grid gap-2 border-t border-outline-variant pt-5 text-base">
+                <div class="flex justify-between gap-4"><dt>{finder.tuitionLabel}</dt><dd class="m-0 tabular-nums">{money.format(group.tuition)}</dd></div>
+                <div class="flex justify-between gap-4"><dt>{finder.mealsLabel}</dt><dd class="m-0 tabular-nums">+ {money.format(group.meals)}</dd></div>
+                <div class="flex justify-between gap-4 text-primary"><dt>{group.subsidyLabel}</dt><dd class="m-0 tabular-nums">- {money.format(group.subsidy)}</dd></div>
+                <div class="mt-2 flex items-baseline justify-between gap-4 border-t border-outline-variant pt-4">
+                  <dt class="font-semibold">{finder.totalLabel}</dt>
+                  <dd class="m-0 font-heading text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-semibold tabular-nums">{money.format(total)}</dd>
+                </div>
+              </dl>
+
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <p class="m-0 grid gap-0.5 text-sm">
+                  <span class="text-on-surface-variant">{finder.openDayLabel}</span>
+                  <span class="font-semibold">{finder.openDay}</span>
+                </p>
+                <Button href={finder.ctaHref} variant="primary" data-finder-cta data-group={group.name}>{full ? finder.waitlistCta : finder.cta}</Button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </Container>
+</Section>
+
+<script>
+  type Range = { id: string; name: string; min: number; max: number };
+
+  // Delegated once, so the finder keeps working after ClientRouter page swaps.
+  document.addEventListener('change', (event) => {
+    const form = (event.target as HTMLElement).closest<HTMLFormElement>('[data-finder-form]');
+    const root = form?.closest<HTMLElement>('[data-finder]');
+    if (!form || !root) return;
+
+    const month = Number(form.month.value);
+    const year = Number(form.year.value);
+    if (!month || !year) return;
+
+    const [refYear, refMonth] = (root.dataset.reference ?? '').split('-').map(Number);
+    const ranges = JSON.parse(root.dataset.ranges ?? '[]') as Range[];
+    const ageInMonths = (refYear - year) * 12 + (refMonth - month);
+    const match = ranges.find((range) => ageInMonths >= range.min && ageInMonths <= range.max);
+    const state = match ? match.id : ageInMonths < (ranges[0]?.min ?? 0) ? 'too-young' : 'too-old';
+
+    root.querySelectorAll<HTMLElement>('[data-finder-state]').forEach((element) => {
+      element.hidden = element.dataset.finderState !== state;
+    });
+
+    if (!match) return;
+    const cta = root.querySelector<HTMLAnchorElement>(`[data-finder-state="${match.id}"] [data-finder-cta]`);
+    if (!cta) return;
+    const born = `${String(month).padStart(2, '0')}.${year}`;
+    const message = (root.dataset.message ?? '').replace('{born}', born).replace('{group}', match.name);
+    const base = (cta.getAttribute('href') ?? '').split('?')[0];
+    cta.href = `${base}?message=${encodeURIComponent(message)}`;
+  });
+</script>
+
+<style is:global>
+  .group-finder__select {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0 3rem 0 1.125rem;
+    border: 1px solid color-mix(in oklab, var(--color-on-tertiary) 22%, transparent);
+    border-radius: var(--ui-radius-lg);
+    background: var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a2622' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center / 1.25rem;
+    color: var(--color-on-surface);
+    font: inherit;
+    font-size: 1rem;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+  .group-finder__select:hover { border-color: color-mix(in oklab, var(--color-on-tertiary) 45%, transparent); }
+  .group-finder__select:focus-visible {
+    outline: none;
+    border-color: var(--color-brand-primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-brand-primary) 30%, transparent);
+  }
+
+  .group-finder__chair {
+    width: 1.5rem;
+    height: 1.75rem;
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .group-finder__chair--free { stroke: var(--color-brand-primary); }
+  .group-finder__chair--taken { stroke: var(--color-outline-variant); }
+  .group-finder__chair--idle { width: 2rem; height: 2.3rem; stroke: var(--color-tertiary); }
+</style>

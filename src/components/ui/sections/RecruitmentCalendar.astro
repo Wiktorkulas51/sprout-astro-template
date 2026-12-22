@@ -1,0 +1,59 @@
+---
+// Why: the page ends with the next concrete step instead of a generic dark CTA. Dates and the
+// documents list answer "when" and "what do I need" right where the enrol button sits.
+import Text from '@components/ui/atoms/Text.astro';
+import Heading from '@components/ui/atoms/Heading.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import CrayonHeading from '@components/ui/molecules/CrayonHeading.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { recruitment } = getContent(getLocale(Astro));
+---
+
+<Section class="recruitment-calendar">
+  <Container width="frame">
+    <div class="grid gap-10 rounded-[var(--ui-radius-xl)] bg-surface-container-low p-[clamp(1.25rem,0.5rem+3vw,4rem)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
+      <div class="grid content-start gap-8">
+        <div class="grid gap-4">
+          <CrayonHeading title={recruitment.title} accent={recruitment.titleAccent} />
+          <Text variant="lead" class="max-w-[38rem] text-on-surface-variant">{recruitment.description}</Text>
+        </div>
+        <ol class="m-0 grid list-none p-0">
+          {recruitment.steps.map((step) => (
+            <li class="grid gap-1 border-t border-outline-variant py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+              <span class="font-heading text-base font-semibold text-primary">{step.date}</span>
+              <div class="grid gap-1">
+                <Heading level={3} variant="feature-title">{step.title}</Heading>
+                <Text variant="body" class="text-on-surface-variant">{step.description}</Text>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="grid content-start gap-6 lg:sticky lg:top-[calc(var(--site-header-height,5.75rem)_+_1.5rem)] lg:self-start">
+        <div class="relative sm:pb-28">
+          <ImageSlot class="aspect-[4/3] rounded-[var(--ui-radius-lg)]" {...recruitment.image} />
+          <div class="relative z-[1] mx-3 -mt-12 rounded-[var(--ui-radius-lg)] bg-surface p-5 shadow-[var(--ui-elevation-strong)] sm:absolute sm:right-6 sm:bottom-0 sm:left-6 sm:mx-0 sm:mt-0">
+            <p class="m-0 mb-3 font-heading text-base font-semibold">{recruitment.documentsTitle}</p>
+            <ul class="m-0 grid list-none gap-2 p-0 text-[0.9375rem]">
+              {recruitment.documents.map((doc) => (
+                <li class="flex gap-2.5">
+                  <svg class="mt-0.5 size-5 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="var(--color-brand-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  <span>{doc}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <Button href={recruitment.primaryCta.href} variant="primary" size="lg">{recruitment.primaryCta.label}</Button>
+          <Button href={recruitment.secondaryCta.href} variant="outline" size="lg">{recruitment.secondaryCta.label}</Button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</Section>

@@ -1,0 +1,23 @@
+{
+  "fullName": "Sprout Niepubliczne Przedszkole i Żłobek",
+  "name": "Sprout",
+  "branding": {
+    "icon": "leaf",
+    "font": "Manrope",
+    "tagline": "Miejsce do wzrastania",
+    "logoImage": "/assets/brand/logo.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Miejsce do wzrastania",
+  "email": "kontakt@sprout-opole.pl",
+  "phone": "+48 77 410 25 30",
+  "address": "ul. Słoneczna 12",
+  "zipCode": "45-123",
+  "city": "Opole",
+  "hours": "Poniedziałek do piątku, 6:30 do 17:30",
+  "socials": {
+    "instagram": "https://instagram.com/",
+    "linkedin": "https://linkedin.com/"
+  }
+}

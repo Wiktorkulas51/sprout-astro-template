@@ -1,0 +1,50 @@
+{
+  "title": "Four small groups, one for each age",
+  "description": "Each age needs different support. Explore our four groups.",
+  "link": {
+    "label": "Explore groups",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Nursery",
+      "description": "Gentle care and a calm routine for children aged 1 to 2.5.",
+      "href": "/services/nursery/",
+      "image": {
+        "alt": "Toddlers play with wooden toys in the nursery",
+        "placeholder": "Photo slot, 4:3. The service in progress.",
+        "src": "/images/demo/nursery.webp"
+      }
+    },
+    {
+      "title": "Little ones",
+      "description": "Play, movement and first friendships for children aged 2.5 to 4.",
+      "href": "/services/little-ones/",
+      "image": {
+        "alt": "Children build with blocks",
+        "placeholder": "Photo slot, 4:3. The service in progress.",
+        "src": "/images/demo/toddlers.webp"
+      }
+    },
+    {
+      "title": "Middle group",
+      "description": "Creative activities and independent discovery for children aged 4 to 5.",
+      "href": "/services/middle-group/",
+      "image": {
+        "alt": "Children paint at a table",
+        "placeholder": "Photo slot, 4:3. The service in progress.",
+        "src": "/images/demo/middle-group.webp"
+      }
+    },
+    {
+      "title": "Older group",
+      "description": "Learning through play for children aged 5 to 6 preparing for school.",
+      "href": "/services/",
+      "image": {
+        "alt": "Children look at picture books",
+        "placeholder": "Photo slot, 4:3. The service in progress.",
+        "src": "/images/demo/older-group.webp"
+      }
+    }
+  ]
+}

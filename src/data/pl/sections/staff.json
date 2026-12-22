@@ -1,0 +1,35 @@
+{
+  "title": "Kto będzie z Twoim dzieckiem",
+  "titleAccent": "dzieckiem",
+  "description": "Każda grupa ma dwie stałe opiekunki. Logopeda i lektor angielskiego przychodzą do wszystkich grup co tydzień.",
+  "link": {
+    "label": "Poznaj całą kadrę",
+    "href": "/about/"
+  },
+  "items": [
+    {
+      "name": "Joanna Wilk",
+      "role": "Dyrektorka, pedagog",
+      "qualification": "Wychowanie przedszkolne, Uniwersytet Opolski, 14 lat w zawodzie",
+      "image": { "alt": "Portret pedagożki Joanny Wilk", "placeholder": "Portret, 3:4. Pedagog przedszkolny.", "src": "/images/demo/teacher-pedagogue.webp" }
+    },
+    {
+      "name": "Aleksandra Nowak",
+      "role": "Opiekunka w żłobku",
+      "qualification": "Kurs opiekuna dziecięcego, pierwsza pomoc u dzieci, 8 lat w żłobku",
+      "image": { "alt": "Portret opiekunki żłobka Aleksandry Nowak", "placeholder": "Portret, 3:4. Opiekunka w żłobku.", "src": "/images/demo/teacher-nursery.webp" }
+    },
+    {
+      "name": "Marta Kowalczyk",
+      "role": "Logopeda",
+      "qualification": "Neurologopedia, przesiewowe badanie mowy każdego dziecka we wrześniu",
+      "image": { "alt": "Portret logopedki Marty Kowalczyk", "placeholder": "Portret, 3:4. Logopeda.", "src": "/images/demo/teacher-speech.webp" }
+    },
+    {
+      "name": "James Carter",
+      "role": "Lektor angielskiego",
+      "qualification": "Native speaker z Bristolu, angielski przez zabawę od 2 lat",
+      "image": { "alt": "Portret lektora angielskiego Jamesa Cartera", "placeholder": "Portret, 3:4. Lektor angielskiego.", "src": "/images/demo/teacher-english.webp" }
+    }
+  ]
+}

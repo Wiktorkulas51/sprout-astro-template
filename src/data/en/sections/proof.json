@@ -1,0 +1,23 @@
+{
+  "title": "A safe space to play",
+  "description": "Bright classrooms, our own garden and attentive carers help children feel at ease every day.",
+  "image": {
+    "alt": "Sprout preschool building in Opole with its own garden",
+    "placeholder": "Photo slot, 4:5. Your team in front of a vehicle or workplace.",
+    "src": "/images/demo/building.webp"
+  },
+  "stats": [
+    {
+      "value": "4",
+      "label": "age groups"
+    },
+    {
+      "value": "6:30 to 17:30",
+      "label": "opening hours"
+    },
+    {
+      "value": "5",
+      "label": "days of care each week"
+    }
+  ]
+}

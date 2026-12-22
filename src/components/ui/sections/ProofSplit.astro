@@ -1,0 +1,33 @@
+---
+// Why: dowód zaufania w jednym miejscu: zdjęcie zespołu, krótki tekst i pas liczb z jednym wyróżnionym polem.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { proof } = getContent(getLocale(Astro));
+---
+
+<Section>
+  <Container>
+    <div class="proof-split grid items-center gap-[clamp(2rem,1rem_+_3vw,4rem)] min-[64rem]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <ImageSlot class="proof-split__media min-h-[22rem] rounded-[var(--ui-radius-xl)] min-[64rem]:aspect-[4/5] min-[64rem]:min-h-0" {...proof.image} />
+      <div class="proof-split__content grid gap-10">
+        <div class="proof-split__intro grid max-w-[34rem] gap-4">
+          <Heading level={2} variant="section-title">{proof.title}</Heading>
+          <Text variant="lead">{proof.description}</Text>
+        </div>
+        <dl class="proof-split__stats m-0 grid gap-2 rounded-[var(--ui-radius-xl)] bg-surface p-2 shadow-[var(--ui-elevation-soft)] min-[40rem]:grid-cols-[repeat(3,minmax(0,1fr))]">
+          {proof.stats.map((stat) => (
+            <div class="proof-split__stat group/stat flex flex-col-reverse gap-[0.35rem] rounded-[var(--ui-radius-lg)] px-5 pt-5 pb-[1.1rem] first:bg-[var(--color-brand-accent)]">
+              <dt class="text-[0.9375rem] text-on-surface-variant group-first/stat:text-[var(--color-on-tertiary-container)]">{stat.label}</dt>
+              <dd class="m-0 font-heading text-[clamp(1.5rem,1.2rem_+_0.8vw,2rem)] font-bold leading-none tracking-[-0.03em] text-[var(--ui-text-on-light)]">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </Container>
+</Section>

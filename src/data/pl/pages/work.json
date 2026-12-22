@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Każdy dzień ma swój rytm",
+    "description": "Od śniadania po zabawę w ogrodzie, dzień łączy aktywność z czasem na odpoczynek."
+  },
+  "label": "Dzień w Sprout",
+  "heroImage": {
+    "src": "/images/demo/breakfast.webp",
+    "alt": "Dzieci jedzą śniadanie przy drewnianym stole"
+  },
+  "tagline": "Dzień w Sprout",
+  "title": "Każdy dzień ma swój rytm",
+  "lead": "Od śniadania po zabawę w ogrodzie, dzień łączy aktywność z czasem na odpoczynek.",
+  "sections": [
+    {
+      "heading": "Poranek",
+      "body": "Dzieci spotykają się przy śniadaniu i wybierają zabawy.",
+      "image": {
+        "src": "/images/demo/breakfast.webp",
+        "alt": "Dzieci jedzą śniadanie przy drewnianym stole"
+      }
+    },
+    {
+      "heading": "Odkrywanie",
+      "body": "Zajęcia plastyczne, muzyka, język angielski i ogród pobudzają ciekawość.",
+      "image": {
+        "src": "/images/demo/activities.webp",
+        "alt": "Dzieci tworzą papierowy kolaż z nauczycielką"
+      }
+    },
+    {
+      "heading": "Odpoczynek",
+      "body": "Po obiedzie dbamy o spokojny czas dostosowany do potrzeb dzieci.",
+      "image": {
+        "src": "/images/demo/rest.webp",
+        "alt": "Dzieci odpoczywają na osobnych matach"
+      }
+    }
+  ],
+  "cta": {
+    "label": "Umów odwiedziny",
+    "href": "/contact/"
+  }
+}

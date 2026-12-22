@@ -1,0 +1,23 @@
+{
+  "title": "Przestrzeń do bezpiecznej zabawy",
+  "description": "Jasne sale, własny ogród i uważna kadra pomagają dzieciom czuć się swobodnie każdego dnia.",
+  "image": {
+    "alt": "Budynek przedszkola z ogrodem",
+    "placeholder": "Miejsce na zdjęcie, 4:5. Twój zespół przed pojazdem lub miejscem pracy.",
+    "src": "/images/demo/building.webp"
+  },
+  "stats": [
+    {
+      "value": "4",
+      "label": "grupy wiekowe"
+    },
+    {
+      "value": "6:30 do 17:30",
+      "label": "godziny otwarcia"
+    },
+    {
+      "value": "5",
+      "label": "dni opieki w tygodniu"
+    }
+  ]
+}

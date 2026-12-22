@@ -1,0 +1,27 @@
+{
+  "title": "Pytania rodziców",
+  "titleAccent": "rodziców",
+  "description": "O to rodzice pytają najczęściej przed pierwszą wizytą.",
+  "items": [
+    {
+      "question": "Jak wygląda adaptacja?",
+      "answer": "Pierwszy tydzień spędzacie z nami razem, każdego dnia trochę dłużej. Nauczycielka codziennie po południu mówi, jak dziecko sobie radziło, a czas wydłużamy dopiero wtedy, gdy jest gotowe."
+    },
+    {
+      "question": "Dziecko ma alergię. Co będzie jadło?",
+      "answer": "Gotujemy na miejscu każdego dnia. Posiłki bezglutenowe i bezmleczne przygotowujemy po rozmowie z rodzicem, a alergeny każdego posiłku są w tygodniowym jadłospisie."
+    },
+    {
+      "question": "Czy dofinansowanie jest już w cenie?",
+      "answer": "Tak. Miesięczny koszt w wyszukiwarce grup jest już po dofinansowaniu. W formalnościach pomagamy podczas wizyty."
+    },
+    {
+      "question": "Co, jeśli dziecko zachoruje?",
+      "answer": "Dziecko z gorączką zostaje w domu. Jeśli coś dzieje się w ciągu dnia, dzwonimy od razu. Posiłki za dni nieobecności odliczamy od kolejnego rachunku."
+    },
+    {
+      "question": "Czy możemy obejrzeć placówkę przed decyzją?",
+      "answer": "Tak. Zapraszamy na dzień otwarty w lutym lub marcu albo na wizytę w innym terminie. Dziecko może przez godzinę pobawić się z przyszłą grupą."
+    }
+  ]
+}

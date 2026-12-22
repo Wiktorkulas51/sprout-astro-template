@@ -1,0 +1,101 @@
+{
+  "title": "Cztery grupy, jeden ogród",
+  "titleAccent": "ogród",
+  "description": "Dzieci są w grupach według wieku, a ogród, kuchnia i zajęcia dodatkowe są wspólne.",
+  "link": {
+    "label": "Wszystkie grupy",
+    "href": "/services/"
+  },
+  "labels": {
+    "teachers": "Opiekunki",
+    "size": "Grupa",
+    "free": "Wolne miejsca",
+    "more": "Plan tygodnia grupy"
+  },
+  "items": [
+    {
+      "id": "nursery",
+      "name": "Żłobek",
+      "age": "1 do 2,5 roku",
+      "minMonths": 12,
+      "maxMonths": 29,
+      "description": "Spokojny rytm dnia, adaptacja z rodzicem przez pierwszy tydzień i drzemka w osobnej sypialni.",
+      "teachers": "pani Ola i pani Kasia",
+      "seats": 10,
+      "free": 2,
+      "tuition": 2300,
+      "meals": 360,
+      "subsidy": 1500,
+      "subsidyLabel": "Świadczenie „Aktywnie w żłobku”",
+      "href": "/services/nursery/",
+      "image": {
+        "alt": "Dzieci bawią się drewnianymi zabawkami w żłobku",
+        "placeholder": "Miejsce na zdjęcie, 16:10. Dzieci w sali żłobka.",
+        "src": "/images/demo/nursery.webp"
+      }
+    },
+    {
+      "id": "toddlers",
+      "name": "Maluchy",
+      "age": "2,5 do 4 lat",
+      "minMonths": 30,
+      "maxMonths": 47,
+      "description": "Pierwsze przyjaźnie, dużo ruchu i zabawy w ogrodzie, angielski przez piosenki dwa razy w tygodniu.",
+      "teachers": "pani Magda i pani Ewa",
+      "seats": 16,
+      "free": 3,
+      "tuition": 1350,
+      "meals": 380,
+      "subsidy": 300,
+      "subsidyLabel": "Dopłata Miasta Opola",
+      "href": "/services/little-ones/",
+      "image": {
+        "alt": "Dzieci budują z klocków",
+        "placeholder": "Miejsce na zdjęcie, 16:10. Maluchy przy klockach.",
+        "src": "/images/demo/toddlers.webp"
+      }
+    },
+    {
+      "id": "middle",
+      "name": "Średniaki",
+      "age": "4 do 5 lat",
+      "minMonths": 48,
+      "maxMonths": 59,
+      "description": "Plastyka, eksperymenty i pierwsze projekty, zajęcia z logopedą w małych grupach.",
+      "teachers": "pani Joanna i pani Ania",
+      "seats": 18,
+      "free": 0,
+      "tuition": 1350,
+      "meals": 380,
+      "subsidy": 300,
+      "subsidyLabel": "Dopłata Miasta Opola",
+      "href": "/services/middle-group/",
+      "image": {
+        "alt": "Dzieci malują przy stole",
+        "placeholder": "Miejsce na zdjęcie, 16:10. Średniaki przy malowaniu.",
+        "src": "/images/demo/middle-group.webp"
+      }
+    },
+    {
+      "id": "older",
+      "name": "Starszaki",
+      "age": "5 do 6 lat",
+      "minMonths": 60,
+      "maxMonths": 83,
+      "description": "Przygotowanie do szkoły przez zabawę: litery, liczenie, samodzielność i wycieczki po Opolu.",
+      "teachers": "pani Beata i pani Monika",
+      "seats": 20,
+      "free": 4,
+      "tuition": 1350,
+      "meals": 380,
+      "subsidy": 300,
+      "subsidyLabel": "Dopłata Miasta Opola",
+      "href": "/services/",
+      "image": {
+        "alt": "Dzieci oglądają książki",
+        "placeholder": "Miejsce na zdjęcie, 16:10. Starszaki z książkami.",
+        "src": "/images/demo/older-group.webp"
+      }
+    }
+  ]
+}

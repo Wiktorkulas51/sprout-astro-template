@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Maluchy",
+    "description": "Zabawa, ruch i pierwsze przyjaźnie dla dzieci od 2,5 do 4 lat."
+  },
+  "label": "Maluchy",
+  "heroImage": {
+    "src": "/images/demo/classroom.webp",
+    "alt": "Dzieci budują z klocków",
+    "note": "Poniedziałek do piątku, 6:30 do 17:30"
+  },
+  "tagline": "Grupy",
+  "title": "Maluchy",
+  "lead": "Zabawa, ruch i pierwsze przyjaźnie dla dzieci od 2,5 do 4 lat.",
+  "sections": [
+    {
+      "heading": "W grupie",
+      "body": "Szesnaścioro dzieci pod opieką pani Magdy i pani Ewy. Pierwsze przyjaźnie i angielski przez piosenki dwa razy w tygodniu."
+    },
+    {
+      "heading": "Dzień w Sprout",
+      "body": "Śniadanie o 8:00, zajęcia plastyczne i dużo ruchu w ogrodzie. Po obiedzie odpoczynek na matach."
+    },
+    {
+      "heading": "Opłaty",
+      "body": "Czesne 1 350 zł miesięcznie, wyżywienie 380 zł miesięcznie. Dofinansowanie zależy od uprawnień rodziny."
+    }
+  ],
+  "cta": {
+    "label": "Umów odwiedziny",
+    "href": "/contact/"
+  }
+}

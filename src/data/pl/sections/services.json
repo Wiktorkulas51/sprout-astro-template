@@ -1,0 +1,50 @@
+{
+  "title": "Małe grupy, wielkie odkrycia",
+  "description": "Każdy etap dzieciństwa potrzebuje trochę innego wsparcia. Poznaj nasze cztery grupy.",
+  "link": {
+    "label": "Poznaj grupy",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Żłobek",
+      "description": "Czuła opieka i spokojny rytm dla dzieci od 1 do 2,5 roku.",
+      "href": "/services/nursery/",
+      "image": {
+        "alt": "Dzieci bawią się drewnianymi zabawkami w żłobku",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Usługa w trakcie realizacji.",
+        "src": "/images/demo/nursery.webp"
+      }
+    },
+    {
+      "title": "Maluchy",
+      "description": "Zabawa, ruch i pierwsze przyjaźnie dla dzieci od 2,5 do 4 lat.",
+      "href": "/services/little-ones/",
+      "image": {
+        "alt": "Dzieci budują z klocków",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Usługa w trakcie realizacji.",
+        "src": "/images/demo/toddlers.webp"
+      }
+    },
+    {
+      "title": "Średniaki",
+      "description": "Twórcze zajęcia i samodzielne odkrywanie dla dzieci od 4 do 5 lat.",
+      "href": "/services/middle-group/",
+      "image": {
+        "alt": "Dzieci malują przy stole",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Usługa w trakcie realizacji.",
+        "src": "/images/demo/middle-group.webp"
+      }
+    },
+    {
+      "title": "Starszaki",
+      "description": "Przygotowanie do szkoły przez zabawę dla dzieci od 5 do 6 lat.",
+      "href": "/services/",
+      "image": {
+        "alt": "Dzieci oglądają książki",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Usługa w trakcie realizacji.",
+        "src": "/images/demo/older-group.webp"
+      }
+    }
+  ]
+}

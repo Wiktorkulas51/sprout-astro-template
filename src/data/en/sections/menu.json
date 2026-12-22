@@ -1,0 +1,22 @@
+{
+  "title": "This week's menu",
+  "titleAccent": "menu",
+  "description": "We cook on site with local produce and no added sugar. Gluten free and dairy free diets are prepared after a talk with the parent.",
+  "week": "2 to 6 November",
+  "todayLabel": "Today",
+  "columns": {
+    "day": "Day",
+    "breakfast": "Breakfast",
+    "lunch": "Lunch",
+    "snack": "Afternoon snack",
+    "allergens": "Allergens"
+  },
+  "days": [
+    { "day": "Monday", "breakfast": "Porridge with apple and cinnamon", "lunch": "Tomato soup with rice, turkey meatballs, carrots and peas", "snack": "Natural yoghurt with pear", "allergens": "1, 3, 7, 9" },
+    { "day": "Tuesday", "breakfast": "Rye bread with chive cottage cheese", "lunch": "Pumpkin soup, millet with vegetable stew", "snack": "Apple pancakes", "allergens": "1, 3, 7" },
+    { "day": "Wednesday", "breakfast": "Scrambled eggs, tomato", "lunch": "Chicken broth with noodles, breaded fish, cabbage salad", "snack": "Banana smoothie", "allergens": "1, 3, 4, 7, 9" },
+    { "day": "Thursday", "breakfast": "Semolina with milk and raspberries", "lunch": "Vegetable soup, pasta bolognese", "snack": "Banana bread", "allergens": "1, 3, 7, 9" },
+    { "day": "Friday", "breakfast": "Bread with chickpea spread, cucumber", "lunch": "Beetroot soup with potatoes, cheese crepes", "snack": "Seasonal fruit", "allergens": "1, 3, 7, 11" }
+  ],
+  "legend": "Allergens: 1 gluten, 3 eggs, 4 fish, 7 milk, 9 celery, 11 sesame."
+}

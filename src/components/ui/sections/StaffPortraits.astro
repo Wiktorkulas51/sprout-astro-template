@@ -1,0 +1,47 @@
+---
+// Why: parents trust people, not facilities, so the team shows faces with concrete qualifications.
+// Staggered portraits break the even card row without adding decoration.
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import CrayonHeading from '@components/ui/molecules/CrayonHeading.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { staff } = getContent(getLocale(Astro));
+---
+
+<Section class="staff-portraits">
+  <Container>
+    <div class="mx-auto mb-12 grid max-w-[42rem] justify-items-center gap-4 text-center">
+      <CrayonHeading title={staff.title} accent={staff.titleAccent} />
+      <Text variant="lead" class="text-on-surface-variant">{staff.description}</Text>
+    </div>
+
+    <ul class="m-0 grid list-none gap-x-6 gap-y-10 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      {staff.items.map((person) => (
+        <li class="staff-portraits__item grid content-start gap-4 lg:even:mt-12">
+          <ImageSlot class="staff-portraits__media aspect-[3/4] rounded-[var(--ui-radius-lg)]" {...person.image} />
+          <div class="grid gap-1 px-1">
+            <p class="m-0 font-heading text-lg font-semibold">{person.name}</p>
+            <p class="m-0 text-[0.9375rem] font-semibold text-primary">{person.role}</p>
+            <p class="m-0 text-[0.9375rem] text-on-surface-variant text-pretty">{person.qualification}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-12 flex justify-center">
+      <Button href={staff.link.href} variant="outline">{staff.link.label}</Button>
+    </div>
+  </Container>
+</Section>
+
+<style is:global>
+  .staff-portraits__media img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .staff-portraits__item:hover .staff-portraits__media img { transform: scale(1.04); }
+  @media (prefers-reduced-motion: reduce) {
+    .staff-portraits__media img { transition: none; }
+  }
+</style>

@@ -1,0 +1,24 @@
+{
+  "seo": {
+    "title": "Regulamin",
+    "description": "Zasady korzystania ze strony Sprout."
+  },
+  "label": "Regulamin",
+  "tagline": "Prawne",
+  "title": "Regulamin",
+  "lead": "Zasady korzystania ze strony Sprout.",
+  "sections": [
+    {
+      "heading": "Informacje",
+      "body": "Strona przedstawia placówkę, jej grupy i sposób kontaktu."
+    },
+    {
+      "heading": "Zapisy",
+      "body": "Warunki przyjęcia dziecka ustalane są indywidualnie podczas kontaktu z placówką."
+    },
+    {
+      "heading": "Kontakt",
+      "body": "Pytania dotyczące strony można kierować na adres kontakt@sprout-opole.pl."
+    }
+  ]
+}

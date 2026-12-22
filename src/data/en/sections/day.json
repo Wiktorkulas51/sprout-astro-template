@@ -1,0 +1,41 @@
+{
+  "title": "Every day has its rhythm",
+  "description": "Children know what comes next, and so do you. A typical day at Sprout, from breakfast to afternoon play.",
+  "link": {
+    "label": "See daily life",
+    "href": "/work/"
+  },
+  "scrollLabels": { "previous": "Earlier in the day", "next": "Later in the day" },
+  "items": [
+    {
+      "time": "8:00",
+      "title": "Breakfast together",
+      "image": { "alt": "Children eat breakfast at a wooden table", "placeholder": "Photo slot, 4:3. Breakfast at the table.", "src": "/images/demo/breakfast.webp" }
+    },
+    {
+      "time": "9:00",
+      "title": "Art and making",
+      "image": { "alt": "Children make a paper collage with a teacher", "placeholder": "Photo slot, 4:3. Art activity with a teacher.", "src": "/images/demo/activities.webp" }
+    },
+    {
+      "time": "10:00",
+      "title": "Time in the garden",
+      "image": { "alt": "Children explore plants in the preschool garden", "placeholder": "Photo slot, 4:3. Children in the garden.", "src": "/images/demo/garden.webp" }
+    },
+    {
+      "time": "12:30",
+      "title": "Quiet rest",
+      "image": { "alt": "Children rest on their own mats", "placeholder": "Photo slot, 4:3. Rest time on mats.", "src": "/images/demo/rest.webp" }
+    },
+    {
+      "time": "14:00",
+      "title": "Music and rhythm",
+      "image": { "alt": "Children play simple percussion instruments", "placeholder": "Photo slot, 4:3. Music class.", "src": "/images/demo/music.webp" }
+    },
+    {
+      "time": "15:00",
+      "title": "English through play",
+      "image": { "alt": "Children learn English with picture cards", "placeholder": "Photo slot, 4:3. English with picture cards.", "src": "/images/demo/english.webp" }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Żłobek",
+    "description": "Czuła opieka i spokojny rytm dla dzieci od 1 do 2,5 roku."
+  },
+  "label": "Żłobek",
+  "heroImage": {
+    "src": "/images/demo/toddlers.webp",
+    "alt": "Dzieci bawią się drewnianymi zabawkami w żłobku",
+    "note": "Poniedziałek do piątku, 6:30 do 17:30"
+  },
+  "tagline": "Grupy",
+  "title": "Żłobek",
+  "lead": "Czuła opieka i spokojny rytm dla dzieci od 1 do 2,5 roku.",
+  "sections": [
+    {
+      "heading": "W grupie",
+      "body": "Dwie stałe opiekunki, pani Ola i pani Kasia, i dziesięcioro dzieci. Przez pierwszy tydzień adaptacji rodzic jest z nami."
+    },
+    {
+      "heading": "Dzień w Sprout",
+      "body": "Śniadanie o 8:00, spokojna zabawa i czas w ogrodzie. Po obiedzie drzemka w osobnej sypialni."
+    },
+    {
+      "heading": "Opłaty",
+      "body": "Czesne 2 300 zł miesięcznie, wyżywienie 360 zł miesięcznie. Dofinansowanie zależy od uprawnień rodziny."
+    }
+  ],
+  "cta": {
+    "label": "Umów odwiedziny",
+    "href": "/contact/"
+  }
+}

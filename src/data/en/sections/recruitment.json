@@ -1,0 +1,25 @@
+{
+  "title": "Enrolment 2027/28",
+  "titleAccent": "2027/28",
+  "description": "We enrol all year round, but most places open up in September. This is how the calendar looks.",
+  "steps": [
+    { "date": "by 31 January", "title": "Register your child", "description": "Use the online form or give us a call. Siblings of our children get priority." },
+    { "date": "February and March", "title": "Visit and open day", "description": "You see the rooms and garden while your child plays for an hour with the future group." },
+    { "date": "by 15 April", "title": "Confirm the place", "description": "We sign the agreement and agree on diet, hours and extra classes." },
+    { "date": "from 25 August", "title": "Settling in", "description": "You spend the first week with us together, a little longer each day." }
+  ],
+  "documentsTitle": "Documents to enrol",
+  "documents": [
+    "Child registration form",
+    "Copy of the birth certificate or the child's PESEL number",
+    "Parents' employment certificate, if applying for a subsidy",
+    "Allergy and diet information, if relevant"
+  ],
+  "image": {
+    "alt": "Sprout preschool building with its garden",
+    "placeholder": "Photo slot, 4:3. Preschool building with the garden.",
+    "src": "/images/demo/building.webp"
+  },
+  "primaryCta": { "label": "Enrol your child", "href": "/contact/" },
+  "secondaryCta": { "label": "Book a visit", "href": "/contact/" }
+}

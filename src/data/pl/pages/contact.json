@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Porozmawiajmy o Twoim dziecku",
+    "description": "Zadzwoń lub napisz, aby zapytać o grupę i umówić odwiedziny."
+  },
+  "label": "Kontakt",
+  "heroImage": {
+    "src": "/images/demo/building.webp",
+    "alt": "Budynek przedszkola Sprout z ogrodem"
+  },
+  "contactCard": {
+    "title": "Porozmawiaj z nami",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "hours": "Godziny otwarcia",
+    "address": "Adres"
+  },
+  "tagline": "Kontakt",
+  "title": "Porozmawiajmy o Twoim dziecku",
+  "lead": "Zadzwoń lub napisz, aby zapytać o grupę i umówić odwiedziny.",
+  "sections": [
+    {
+      "heading": "Co warto podać",
+      "body": "Napisz, ile lat ma dziecko i kiedy chcesz rozpocząć opiekę."
+    },
+    {
+      "heading": "Odwiedziny",
+      "body": "Podczas spotkania pokażemy sale i ogród oraz odpowiemy na pytania."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "A typical day at Sprout preschool: rhythm, play and rest",
+    "description": "From breakfast to garden play and quiet rest, see how each day at Sprout balances activity and calm for children aged one to six, day after day."
+  },
+  "label": "Daily life",
+  "heroImage": {
+    "src": "/images/demo/breakfast.webp",
+    "alt": "Children eating breakfast together at Sprout preschool in Opole"
+  },
+  "tagline": "Daily life",
+  "title": "Every day has its rhythm",
+  "lead": "From breakfast to garden play, each day balances activity and rest.",
+  "sections": [
+    {
+      "heading": "Morning",
+      "body": "Children meet over breakfast and choose activities.",
+      "image": {
+        "src": "/images/demo/breakfast.webp",
+        "alt": "Children eating breakfast at a wooden table"
+      }
+    },
+    {
+      "heading": "Discovery",
+      "body": "Art, music, English and time in the garden encourage curiosity.",
+      "image": {
+        "src": "/images/demo/activities.webp",
+        "alt": "Children making a paper collage with their teacher"
+      }
+    },
+    {
+      "heading": "Rest",
+      "body": "After lunch, children have quiet time suited to their own needs.",
+      "image": {
+        "src": "/images/demo/rest.webp",
+        "alt": "Children resting on separate mats"
+      }
+    }
+  ],
+  "cta": {
+    "label": "Arrange a visit",
+    "href": "/contact/"
+  }
+}

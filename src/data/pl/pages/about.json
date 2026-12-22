@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Ludzie, którym możesz zaufać",
+    "description": "W Sprout wspieramy ciekawość, samodzielność i poczucie bezpieczeństwa dzieci."
+  },
+  "label": "O nas",
+  "heroImage": {
+    "src": "/images/demo/garden.webp",
+    "alt": "Ogród przedszkola",
+    "note": "12 lat na rynku"
+  },
+  "tagline": "O nas",
+  "title": "Ludzie, którym możesz zaufać",
+  "lead": "W Sprout wspieramy ciekawość, samodzielność i poczucie bezpieczeństwa dzieci.",
+  "sections": [
+    {
+      "heading": "Nasze podejście",
+      "body": "Uważnie towarzyszymy dzieciom w zabawie, odpoczynku i poznawaniu świata."
+    },
+    {
+      "heading": "Kadra",
+      "body": "Z dziećmi pracują opiekunki, pedagodzy, logopeda i nauczyciel języka angielskiego."
+    },
+    {
+      "heading": "Nasze miejsce",
+      "body": "W Opolu stworzyliśmy jasne sale i ogród do codziennej zabawy."
+    }
+  ],
+  "cta": {
+    "label": "Umów odwiedziny",
+    "href": "/contact/"
+  }
+}

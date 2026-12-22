@@ -1,0 +1,35 @@
+{
+  "title": "Who will be with your child",
+  "titleAccent": "child",
+  "description": "Every group has two regular teachers. Our speech therapist and English teacher visit every group each week.",
+  "link": {
+    "label": "Meet the whole team",
+    "href": "/about/"
+  },
+  "items": [
+    {
+      "name": "Joanna Wilk",
+      "role": "Head, early years teacher",
+      "qualification": "Early childhood education, University of Opole, 14 years of practice",
+      "image": { "alt": "Portrait of early years teacher Joanna Wilk", "placeholder": "Portrait, 3:4. Early years teacher.", "src": "/images/demo/teacher-pedagogue.webp" }
+    },
+    {
+      "name": "Aleksandra Nowak",
+      "role": "Nursery carer",
+      "qualification": "Certified childcare course, paediatric first aid, 8 years in the nursery",
+      "image": { "alt": "Portrait of nursery carer Aleksandra Nowak", "placeholder": "Portrait, 3:4. Nursery carer.", "src": "/images/demo/teacher-nursery.webp" }
+    },
+    {
+      "name": "Marta Kowalczyk",
+      "role": "Speech therapist",
+      "qualification": "Neuro speech therapy, a speech screening for every child each September",
+      "image": { "alt": "Portrait of speech therapist Marta Kowalczyk", "placeholder": "Portrait, 3:4. Speech therapist.", "src": "/images/demo/teacher-speech.webp" }
+    },
+    {
+      "name": "James Carter",
+      "role": "English teacher",
+      "qualification": "Native speaker from Bristol, teaching English through play from age 2",
+      "image": { "alt": "Portrait of English teacher James Carter", "placeholder": "Portrait, 3:4. English teacher.", "src": "/images/demo/teacher-english.webp" }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Grupy dopasowane do wieku",
+    "description": "Opieka i zajęcia dla dzieci od pierwszego do szóstego roku życia."
+  },
+  "label": "Grupy",
+  "heroImage": {
+    "src": "/images/demo/interior.webp",
+    "alt": "Szatnia przedszkola z półkami i kurtkami dzieci"
+  },
+  "tagline": "Grupy",
+  "title": "Grupy dopasowane do wieku",
+  "lead": "Opieka i zajęcia dla dzieci od pierwszego do szóstego roku życia.",
+  "sections": [
+    {
+      "heading": "Żłobek",
+      "body": "Czuła opieka i spokojny rytm dla dzieci od 1 do 2,5 roku."
+    },
+    {
+      "heading": "Maluchy",
+      "body": "Zabawa, ruch i pierwsze przyjaźnie dla dzieci od 2,5 do 4 lat."
+    },
+    {
+      "heading": "Średniaki",
+      "body": "Twórcze zajęcia i samodzielne odkrywanie dla dzieci od 4 do 5 lat."
+    },
+    {
+      "heading": "Starszaki",
+      "body": "Przygotowanie do szkoły przez zabawę dla dzieci od 5 do 6 lat."
+    }
+  ],
+  "cta": {
+    "label": "Umów odwiedziny",
+    "href": "/contact/"
+  }
+}

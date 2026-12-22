@@ -1,0 +1,62 @@
+{
+  "about": "An independent preschool and nursery in Opole. Small groups for children aged one to six, our own garden and meals cooked on site.",
+  "contactTitle": "Contact",
+  "copyrightText": "All rights reserved.",
+  "attribution": {
+    "label": "Built by WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Created by",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Quick links and documents",
+    "legalDocs": "Legal documents"
+  },
+  "columns": [
+    {
+      "title": "Groups",
+      "links": [
+        { "label": "Nursery", "href": "/services/nursery/" },
+        { "label": "Little ones", "href": "/services/little-ones/" },
+        { "label": "Middle group", "href": "/services/middle-group/" },
+        { "label": "All groups", "href": "/services/" }
+      ]
+    },
+    {
+      "title": "Sprout",
+      "links": [
+        { "label": "Our team", "href": "/about/" },
+        { "label": "Daily life", "href": "/work/" },
+        { "label": "Contact", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Privacy Policy", "href": "/privacy-policy/" },
+        { "label": "Terms of Service", "href": "/terms/" },
+        { "label": "Cookies", "href": "/cookies/" }
+      ]
+    }
+  ],
+  "legal": [
+    { "label": "Privacy Policy", "href": "/privacy-policy/" },
+    { "label": "Terms of Service", "href": "/terms/" },
+    { "label": "Cookies", "href": "/cookies/" }
+  ],
+  "newsletter": {
+    "title": "Stay in touch",
+    "description": "Short news from us a few times a year. We never send spam.",
+    "placeholder": "Your email address",
+    "consent": "I agree to the privacy policy."
+  },
+  "promo": {
+    "tagline": "Places for 2027/28",
+    "title": "Ready to start?",
+    "description": "Call or write to us, and we will arrange a visit and help you choose the right group for your child.",
+    "ctaLabel": "Contact us",
+    "ctaHref": "/contact/",
+    "imageSrc": "/assets/placeholders/image-landscape.svg",
+    "imageAlt": "Promotional banner graphic"
+  }
+}

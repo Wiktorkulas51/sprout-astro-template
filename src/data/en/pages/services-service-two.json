@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Little ones group at Sprout: play and friends at 2.5 to 4",
+    "description": "Play, movement and first friendships for children aged 2.5 to 4 at Sprout in Opole. English songs twice a week and daily time in the garden."
+  },
+  "label": "Little ones",
+  "heroImage": {
+    "src": "/images/demo/classroom.webp",
+    "alt": "Children build with blocks",
+    "note": "Monday to Friday, 6:30 to 17:30"
+  },
+  "tagline": "Groups",
+  "title": "Little ones",
+  "lead": "Play, movement and first friendships for children aged 2.5 to 4.",
+  "sections": [
+    {
+      "heading": "In the group",
+      "body": "Sixteen children with Magda and Ewa. First friendships and English through songs twice a week."
+    },
+    {
+      "heading": "A day at Sprout",
+      "body": "Breakfast at 8:00, art activities and plenty of movement in the garden. After lunch, quiet time on mats."
+    },
+    {
+      "heading": "Fees",
+      "body": "Tuition is 1,350 PLN per month and meals are 380 PLN per month. Funding depends on the family’s eligibility."
+    }
+  ],
+  "cta": {
+    "label": "Arrange a visit",
+    "href": "/contact/"
+  }
+}

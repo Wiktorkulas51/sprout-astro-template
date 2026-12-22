@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Średniaki",
+    "description": "Twórcze zajęcia i samodzielne odkrywanie dla dzieci od 4 do 5 lat."
+  },
+  "label": "Średniaki",
+  "heroImage": {
+    "src": "/images/demo/activities.webp",
+    "alt": "Dzieci malują przy stole",
+    "note": "Poniedziałek do piątku, 6:30 do 17:30"
+  },
+  "tagline": "Grupy",
+  "title": "Średniaki",
+  "lead": "Twórcze zajęcia i samodzielne odkrywanie dla dzieci od 4 do 5 lat.",
+  "sections": [
+    {
+      "heading": "W grupie",
+      "body": "Osiemnaścioro dzieci z panią Joanną i panią Anią. Plastyka, eksperymenty, pierwsze projekty i zajęcia z logopedą."
+    },
+    {
+      "heading": "Dzień w Sprout",
+      "body": "Śniadanie o 8:00, zajęcia i ogród. Po południu muzyka i angielski przez zabawę."
+    },
+    {
+      "heading": "Opłaty",
+      "body": "Czesne 1 350 zł miesięcznie, wyżywienie 380 zł miesięcznie. Dofinansowanie zależy od uprawnień rodziny."
+    }
+  ],
+  "cta": {
+    "label": "Umów odwiedziny",
+    "href": "/contact/"
+  }
+}

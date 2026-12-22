@@ -1,0 +1,31 @@
+---
+// Why: Sprout section headings underline one word with a crayon stroke. The word comes from JSON
+// (titleAccent), so a translation picks its own word instead of relying on word positions.
+import Heading from '@components/ui/atoms/Heading.astro';
+
+interface Props {
+  title: string;
+  accent: string;
+  level?: 1 | 2 | 3;
+  class?: string;
+}
+
+const { title, accent, level = 2, class: className = '' } = Astro.props;
+const index = title.indexOf(accent);
+const before = index >= 0 ? title.slice(0, index) : title;
+const after = index >= 0 ? title.slice(index + accent.length) : '';
+---
+
+<Heading level={level} variant="section-title" class={`pb-2 ${className}`}>
+  {before}{index >= 0 && (
+    <span class="crayon-heading__word relative inline-block whitespace-nowrap">{accent}<svg class="absolute bottom-[-0.32em] left-[-0.08em] right-[-0.08em] h-[0.42em] w-[calc(100%_+_0.16em)] overflow-visible fill-none [stroke:var(--color-brand-primary)] [stroke-width:4.5] [stroke-linecap:round] [vector-effect:non-scaling-stroke] [filter:url(#sprout-crayon)]" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11c40-6 92-8 192-4" /><path d="M24 14c46-3 98-4 150-2" /></svg></span>
+  )}{after}
+</Heading>
+
+<style is:global>
+  .crayon-heading__word svg path + path { opacity: 0.55; stroke-width: 3; }
+  /* At phone size the two strokes merge into noise, so only the main one stays. */
+  @media (max-width: 47.99rem) {
+    .crayon-heading__word svg path + path { display: none; }
+  }
+</style>

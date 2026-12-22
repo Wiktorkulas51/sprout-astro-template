@@ -1,0 +1,101 @@
+{
+  "title": "Four groups, one garden",
+  "titleAccent": "garden",
+  "description": "Children learn in groups by age, while the garden, kitchen and extra classes are shared.",
+  "link": {
+    "label": "All groups",
+    "href": "/services/"
+  },
+  "labels": {
+    "teachers": "Teachers",
+    "size": "Group",
+    "free": "Places left",
+    "more": "Weekly plan"
+  },
+  "items": [
+    {
+      "id": "nursery",
+      "name": "Nursery",
+      "age": "1 to 2.5 years",
+      "minMonths": 12,
+      "maxMonths": 29,
+      "description": "A calm daily rhythm, a first week of settling in with a parent and naps in a separate bedroom.",
+      "teachers": "Ola and Kasia",
+      "seats": 10,
+      "free": 2,
+      "tuition": 2300,
+      "meals": 360,
+      "subsidy": 1500,
+      "subsidyLabel": "State childcare benefit",
+      "href": "/services/nursery/",
+      "image": {
+        "alt": "Children play with wooden toys in the nursery",
+        "placeholder": "Photo slot, 16:10. Children in the nursery room.",
+        "src": "/images/demo/nursery.webp"
+      }
+    },
+    {
+      "id": "toddlers",
+      "name": "Little ones",
+      "age": "2.5 to 4 years",
+      "minMonths": 30,
+      "maxMonths": 47,
+      "description": "First friendships, plenty of movement and garden play, English through songs twice a week.",
+      "teachers": "Magda and Ewa",
+      "seats": 16,
+      "free": 3,
+      "tuition": 1350,
+      "meals": 380,
+      "subsidy": 300,
+      "subsidyLabel": "City of Opole subsidy",
+      "href": "/services/little-ones/",
+      "image": {
+        "alt": "Children build with blocks",
+        "placeholder": "Photo slot, 16:10. Little ones with blocks.",
+        "src": "/images/demo/toddlers.webp"
+      }
+    },
+    {
+      "id": "middle",
+      "name": "Middle group",
+      "age": "4 to 5 years",
+      "minMonths": 48,
+      "maxMonths": 59,
+      "description": "Art, experiments and first projects, plus speech therapy sessions in small groups.",
+      "teachers": "Joanna and Ania",
+      "seats": 18,
+      "free": 0,
+      "tuition": 1350,
+      "meals": 380,
+      "subsidy": 300,
+      "subsidyLabel": "City of Opole subsidy",
+      "href": "/services/middle-group/",
+      "image": {
+        "alt": "Children paint at a table",
+        "placeholder": "Photo slot, 16:10. Middle group painting.",
+        "src": "/images/demo/middle-group.webp"
+      }
+    },
+    {
+      "id": "older",
+      "name": "Older group",
+      "age": "5 to 6 years",
+      "minMonths": 60,
+      "maxMonths": 83,
+      "description": "Getting ready for school through play: letters, counting, independence and trips around Opole.",
+      "teachers": "Beata and Monika",
+      "seats": 20,
+      "free": 4,
+      "tuition": 1350,
+      "meals": 380,
+      "subsidy": 300,
+      "subsidyLabel": "City of Opole subsidy",
+      "href": "/services/",
+      "image": {
+        "alt": "Children look at picture books",
+        "placeholder": "Photo slot, 16:10. Older group with books.",
+        "src": "/images/demo/older-group.webp"
+      }
+    }
+  ]
+}

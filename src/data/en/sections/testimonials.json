@@ -1,0 +1,24 @@
+{
+  "title": "What parents say",
+  "rating": {
+    "score": "4.9",
+    "label": "parent reviews"
+  },
+  "items": [
+    {
+      "quote": "Our daughter loves telling us about her play and new friends.",
+      "author": "Anna",
+      "role": "Parent in Little ones"
+    },
+    {
+      "quote": "We appreciate the gentle settling-in period and daily contact with carers.",
+      "author": "Marta",
+      "role": "Nursery parent"
+    },
+    {
+      "quote": "Our son comes home full of ideas after activities and garden play.",
+      "author": "Piotr",
+      "role": "Parent in Older group"
+    }
+  ]
+}

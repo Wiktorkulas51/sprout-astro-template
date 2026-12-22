@@ -1,0 +1,24 @@
+{
+  "seo": {
+    "title": "Terms of use for the Sprout preschool website in Opole",
+    "description": "Terms for using the Sprout preschool website, including what the site presents, how enrolment is agreed and where to send any questions about it."
+  },
+  "label": "Terms",
+  "tagline": "Legal",
+  "title": "Terms",
+  "lead": "Terms for using the Sprout website.",
+  "sections": [
+    {
+      "heading": "Information",
+      "body": "This site presents the preschool, its groups and contact details."
+    },
+    {
+      "heading": "Enrolment",
+      "body": "Admission conditions are agreed individually when contacting the preschool."
+    },
+    {
+      "heading": "Contact",
+      "body": "Questions about the website can be sent to kontakt@sprout-opole.pl."
+    }
+  ]
+}

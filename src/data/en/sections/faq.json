@@ -1,0 +1,27 @@
+{
+  "title": "Questions from parents",
+  "titleAccent": "parents",
+  "description": "What parents ask most often before the first visit.",
+  "items": [
+    {
+      "question": "How does settling in work?",
+      "answer": "You spend the first week with us together, a little longer each day. The teacher tells you every afternoon how your child coped, and we only lengthen the time when they are ready."
+    },
+    {
+      "question": "My child has an allergy. What will they eat?",
+      "answer": "We cook on site every day. Gluten-free and dairy-free meals are prepared after a talk with you, and the allergens for each meal are listed in the weekly menu."
+    },
+    {
+      "question": "Is the subsidy already included in the price?",
+      "answer": "Yes. The monthly cost shown in the group finder is after the subsidy. We help you with the forms during the visit."
+    },
+    {
+      "question": "What if my child falls ill?",
+      "answer": "A child with a fever stays at home. If something happens during the day, we call you straight away. Meals for the days your child is away are deducted from the next bill."
+    },
+    {
+      "question": "Can we see the building before we decide?",
+      "answer": "Yes. Come to the open day in February or March, or arrange a visit at another time. Your child can play with the future group for an hour."
+    }
+  ]
+}

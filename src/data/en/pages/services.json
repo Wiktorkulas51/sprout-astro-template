@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Childcare groups for children aged one to six in Opole",
+    "description": "Nursery, little ones, middle and older groups at Sprout in Opole. Gentle care, play and English for children from one to six years old, every day."
+  },
+  "label": "Groups",
+  "heroImage": {
+    "src": "/images/demo/interior.webp",
+    "alt": "Children playing together at Sprout preschool in Opole"
+  },
+  "tagline": "Groups",
+  "title": "Groups for every age",
+  "lead": "Care and activities for children from one to six years old.",
+  "sections": [
+    {
+      "heading": "Nursery",
+      "body": "Gentle care and a calm routine for children aged 1 to 2.5."
+    },
+    {
+      "heading": "Little ones",
+      "body": "Play, movement and first friendships for children aged 2.5 to 4."
+    },
+    {
+      "heading": "Middle group",
+      "body": "Creative activities and independent discovery for children aged 4 to 5."
+    },
+    {
+      "heading": "Older group",
+      "body": "Learning through play for children aged 5 to 6 preparing for school."
+    }
+  ],
+  "cta": {
+    "label": "Arrange a visit",
+    "href": "/contact/"
+  }
+}

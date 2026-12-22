@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Nursery at Sprout: gentle care for children aged 1 to 2.5",
+    "description": "Our nursery in Opole offers gentle care, a calm daily rhythm and a settling-in week with a parent. We are open Monday to Friday, 6:30 to 17:30."
+  },
+  "label": "Nursery",
+  "heroImage": {
+    "src": "/images/demo/toddlers.webp",
+    "alt": "Toddlers play with wooden toys in the nursery",
+    "note": "Monday to Friday, 6:30 to 17:30"
+  },
+  "tagline": "Groups",
+  "title": "Nursery",
+  "lead": "Gentle care and a calm routine for children aged 1 to 2.5.",
+  "sections": [
+    {
+      "heading": "In the group",
+      "body": "Two regular carers, Ola and Kasia, and ten children. A parent stays with us for the first week of settling in."
+    },
+    {
+      "heading": "A day at Sprout",
+      "body": "Breakfast at 8:00, calm play and time in the garden. After lunch, a nap in a separate bedroom."
+    },
+    {
+      "heading": "Fees",
+      "body": "Tuition is 2,300 PLN per month and meals are 360 PLN per month. Funding depends on the family’s eligibility."
+    }
+  ],
+  "cta": {
+    "label": "Arrange a visit",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Rekrutacja 2027/28",
+  "titleAccent": "2027/28",
+  "description": "Zapisy prowadzimy przez cały rok, ale najwięcej miejsc zwalnia się od września. Tak wygląda kalendarz.",
+  "steps": [
+    { "date": "do 31 stycznia", "title": "Zgłoszenie dziecka", "description": "Formularz online albo telefon. Rodzeństwo naszych przedszkolaków ma pierwszeństwo." },
+    { "date": "luty i marzec", "title": "Spotkanie i dzień otwarty", "description": "Oglądacie sale i ogród, a dziecko bawi się godzinę z przyszłą grupą." },
+    { "date": "do 15 kwietnia", "title": "Potwierdzenie miejsca", "description": "Podpisujemy umowę i ustalamy dietę, godziny pobytu i zajęcia dodatkowe." },
+    { "date": "od 25 sierpnia", "title": "Adaptacja", "description": "Pierwszy tydzień spędzacie u nas razem, codziennie trochę dłużej." }
+  ],
+  "documentsTitle": "Dokumenty do zapisu",
+  "documents": [
+    "Karta zgłoszenia dziecka",
+    "Kopia aktu urodzenia lub PESEL dziecka",
+    "Zaświadczenie o zatrudnieniu rodziców, przy wniosku o dopłatę",
+    "Informacja o alergiach i diecie, jeśli dotyczy"
+  ],
+  "image": {
+    "alt": "Budynek przedszkola Sprout z ogrodem",
+    "placeholder": "Miejsce na zdjęcie, 4:3. Budynek przedszkola z ogrodem.",
+    "src": "/images/demo/building.webp"
+  },
+  "primaryCta": { "label": "Zapisz dziecko", "href": "/contact/" },
+  "secondaryCta": { "label": "Umów odwiedziny", "href": "/contact/" }
+}

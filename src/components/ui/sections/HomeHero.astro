@@ -1,0 +1,79 @@
+---
+// Why: Sprout hero puts the promise on warm paper above a wide garden photo, so parents see
+// the place first. Crayon drawings break the photo frame and give the page its own handwriting.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import RatingStars from '@components/ui/atoms/RatingStars.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { hero } = getContent(getLocale(Astro));
+---
+
+<section class="home-hero pt-[calc(var(--site-header-height,5.75rem)_+_2.25rem)] pb-4">
+  <Container width="frame">
+    <div class="grid gap-6 px-[var(--frame-inset,0.75rem)] pb-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-end lg:gap-16 lg:pb-12">
+      <Heading level={1} variant="hero" class="home-hero__title max-w-[11ch] text-[clamp(2.6rem,1.4rem_+_4.4vw,6.25rem)] font-semibold leading-none tracking-[-0.035em]">{hero.title}</Heading>
+      <div class="grid gap-6">
+        <Text variant="lead" class="max-w-[42ch] text-pretty">{hero.description}</Text>
+        <div class="flex flex-wrap gap-3">
+          <Button href={hero.primaryCta.href} variant="primary" size="lg">{hero.primaryCta.label}</Button>
+          <Button href={hero.secondaryCta.href} variant="outline" size="lg">{hero.secondaryCta.label}</Button>
+        </div>
+        <p class="m-0 flex flex-wrap items-center gap-2.5 text-[0.9375rem] text-on-surface-variant">
+          <RatingStars />
+          <span><strong class="font-bold text-on-surface">{hero.rating.score}</strong> {hero.rating.label}</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="home-hero__stage relative">
+      <ImageSlot class="home-hero__media aspect-[4/3] rounded-[var(--ui-radius-xl)] shadow-[var(--ui-elevation-soft)] sm:aspect-[2/1] lg:aspect-[2.35/1]" {...hero.image} loading="eager" />
+
+      <p class="home-hero__note absolute bottom-4 left-4 z-[2] m-0 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-[var(--ui-radius-lg)] bg-surface py-3 pr-5 pl-3 text-[0.9375rem] font-semibold text-on-surface shadow-[var(--ui-elevation-strong)] sm:bottom-6 sm:left-6 lg:-bottom-6 lg:left-10 lg:py-4 lg:pr-7 lg:pl-4 lg:text-base">
+        <svg class="size-11 shrink-0" viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="14" fill="var(--color-primary-container)" />
+          <path d="M15 31V21m14 10V21M13 21h18M15 21v-5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5" fill="none" stroke="var(--color-brand-primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>{hero.imageNote}</span>
+      </p>
+
+      <svg class="home-hero__doodle home-hero__doodle--cloud absolute top-[-2.6rem] right-[6%] z-[1] w-[clamp(6.5rem,4rem_+_9vw,13rem)] pointer-events-none fill-none stroke-5 [stroke:color-mix(in_oklab,var(--color-tertiary)_70%,var(--color-on-tertiary)_30%)] [stroke-linecap:round] [stroke-linejoin:round] [filter:url(#sprout-crayon)] max-[39.99rem]:top-[-1.75rem] max-[39.99rem]:right-4" viewBox="0 0 220 120" aria-hidden="true">
+        <path d="M38 92c-22 0-30-26-10-36-2-24 26-36 42-20 8-26 50-28 60 0 22-12 46 4 40 26 24 4 22 32-2 32H38Z" />
+        <path d="M60 100c30 3 70 4 112 0" />
+      </svg>
+      <svg class="home-hero__doodle home-hero__doodle--sprout absolute right-[clamp(0.5rem,3vw,3rem)] bottom-[-2.25rem] z-[1] w-[clamp(5rem,3rem_+_6vw,9.5rem)] pointer-events-none fill-none stroke-5 [stroke:var(--color-brand-primary)] [stroke-linecap:round] [stroke-linejoin:round] [filter:url(#sprout-crayon)] max-[39.99rem]:!hidden" viewBox="0 0 160 170" aria-hidden="true">
+        <path d="M80 162c-2-30 0-58 4-86" />
+        <path class="fill-[color-mix(in_oklab,var(--color-brand-primary)_22%,transparent)]" d="M84 96c-6-26-30-40-60-36 6 28 30 42 60 36Z" />
+        <path class="fill-[color-mix(in_oklab,var(--color-brand-primary)_22%,transparent)]" d="M84 78c4-34 30-56 66-56-2 36-30 58-66 56Z" />
+        <path d="M10 162c40-6 100-6 144 0" />
+        <path d="M30 154l-6-16m22 16l-2-20m70 20l4-18m20 18l8-14" />
+      </svg>
+      <svg class="home-hero__filters absolute" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="sprout-crayon" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="wobble" />
+          <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.25" result="grain" />
+          <feComposite in="wobble" in2="grain" operator="in" />
+        </filter>
+      </svg>
+    </div>
+  </Container>
+</section>
+
+<style is:global>
+  /* Drawings draw themselves once when the hero loads. */
+  .home-hero__doodle path {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: sprout-draw 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  }
+  .home-hero__doodle--sprout path { animation-delay: 0.5s; }
+  @keyframes sprout-draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero__doodle path { animation: none; stroke-dashoffset: 0; }
+  }
+
+</style>
